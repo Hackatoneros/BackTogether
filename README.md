@@ -2,12 +2,12 @@
 
 **A drone finds the lost child. A robot stays with them until their family arrives.**
 
-### 🌐 [See the project page → hackatoneros.github.io/BackTogether](https://hackatoneros.github.io/BackTogether/)
-
-[Demo video](https://youtu.be/EdFg0o63MuE) ·
-[Pitch deck (PDF)](https://hackatoneros.github.io/BackTogether/backtogether-pitch.pdf) ·
-[Parents' web app](https://hackatoneros.github.io/BackTogether/app/) ·
-[Team](https://hackatoneros.github.io/BackTogether/#team)
+| Resource | Description |
+|---|---|
+| **[Project page](https://hackatoneros.github.io/BackTogether/)** | Overview of the project: demo video, pitch deck, photos and team |
+| [Demo video](https://youtu.be/EdFg0o63MuE) | The full live run with the real drone and robot |
+| [Pitch deck](https://hackatoneros.github.io/BackTogether/backtogether-pitch.pdf) | Slides of our final presentation (PDF) |
+| [Parents' web app](https://hackatoneros.github.io/BackTogether/app/) | The page a parent uses to start a search (demo mode, sends nothing) |
 
 ![The live demo: the parent's page, the drone's search, the robot reaching the child and the video call](docs/demo.gif)
 
