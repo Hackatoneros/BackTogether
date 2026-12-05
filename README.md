@@ -21,16 +21,6 @@ screen, a head camera and two lidars.
 > vendor's code and manuals are not included, and every address, topic and password is a
 > placeholder (see [Placeholders](#placeholders)): it documents the system, it does not run as is.
 
-## Real demo
-
-<p align="center">
-  <img src="docs/demo.gif" alt="The live demo: the parent's page, the drone's search, the robot reaching the child and the video call">
-</p>
-
-*The demo, at 3× speed: the parent sends a photo, the drone finds Jorge, the robot drives to him,
-greets him by name and opens the video call with his parent. Until the parents join the call, the
-robot keeps talking with Jorge and answers him: it is a live voice conversation, not a recording.*
-
 ## What it does
 1. **A parent opens the web page** on their phone and sends the child's name and a few photos.
    No app, no account.
@@ -159,6 +149,16 @@ Windows has the same commands as `.cmd` files. The smaller pieces:
 - `drone/watch <name>` recognises the child while you fly by hand;
 - `drone/robot X Y` sends the robot a child by hand;
 - `drone/dock` only lands on the robot.
+
+## Real demo
+
+<p align="center">
+  <img src="docs/demo.gif" alt="The live demo: the parent's page, the drone's search, the robot reaching the child and the video call">
+</p>
+
+*The demo, at 3× speed: the parent sends a photo, the drone finds Jorge, the robot drives to him,
+greets him by name and opens the video call with his parent. Until the parents join the call, the
+robot keeps talking with Jorge and answers him: it is a live voice conversation, not a recording.*
 
 ## Other links
 **Mac on the drone's Wi-Fi + iPhone over USB** (what we used). The Mac flies the drone on its
