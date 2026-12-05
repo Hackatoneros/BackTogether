@@ -1,0 +1,537 @@
+/* Colours of the pitch deck and the parents' app: deep navy, amber, sky blue. */
+:root {
+  --navy: #1b1f3b;
+  --navy-deep: #12152b;
+  --panel: #232848;
+  --line: #343a63;
+  --amber: #f2b33d;
+  --sky: #6dcdfd;
+  --text: #f4f5fb;
+  --muted: #b3b8d6;
+  --radius: 16px;
+  --max: 1120px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+body {
+  margin: 0;
+  background: var(--navy-deep);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--sky);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+/* Navigation */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem max(1.25rem, calc((100% - var(--max)) / 2));
+  background: rgb(18 21 43 / 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav nav {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+}
+
+.nav nav a {
+  color: var(--muted);
+  font-size: 0.92rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav nav a:hover {
+  color: var(--text);
+}
+
+/* Layout */
+main > section {
+  width: min(var(--max), 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.section {
+  padding: 5rem 0 1rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem;
+  color: var(--amber);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-bottom: 1rem;
+}
+
+.section-lead {
+  max-width: 44rem;
+  margin: 0 0 2rem;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  padding: 4.5rem 0 3rem;
+}
+
+h1 {
+  font-size: clamp(2.3rem, 5.2vw, 3.9rem);
+  font-weight: 800;
+}
+
+h1 span {
+  color: var(--amber);
+}
+
+.lead {
+  margin: 1.5rem 0 2rem;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+.hero-photo {
+  margin: 0;
+}
+
+.hero-photo img {
+  border-radius: var(--radius);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.45);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.button:hover {
+  border-color: var(--amber);
+}
+
+.button.primary {
+  border-color: var(--amber);
+  background: var(--amber);
+  color: var(--navy-deep);
+}
+
+.button.small {
+  padding: 0.45rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.stats div {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--navy);
+}
+
+.stats strong {
+  display: block;
+  color: var(--sky);
+  font-size: 1.7rem;
+}
+
+.stats span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Video */
+.video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #000;
+}
+
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* How it works */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li,
+.card,
+.why,
+.privacy {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--navy);
+}
+
+.num {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-bottom: 0.9rem;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--navy-deep);
+  font-weight: 800;
+}
+
+.steps h3,
+.card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.12rem;
+}
+
+.steps p,
+.card p,
+.why p,
+.privacy p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.why,
+.privacy {
+  margin-top: 1rem;
+  border-left: 4px solid var(--amber);
+}
+
+.why h3,
+.privacy h3 {
+  margin-bottom: 0.5rem;
+}
+
+.why strong,
+.privacy strong {
+  color: var(--text);
+}
+
+/* Pitch deck */
+.deck-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--navy);
+}
+
+.deck-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.deck-btn {
+  position: absolute;
+  top: 50%;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(18 21 43 / 0.75);
+  color: var(--text);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.deck-btn:hover {
+  background: var(--amber);
+  color: var(--navy-deep);
+}
+
+.deck-btn.prev {
+  left: 1rem;
+}
+
+.deck-btn.next {
+  right: 1rem;
+}
+
+.deck-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1rem 0;
+  color: var(--muted);
+}
+
+.thumbs {
+  display: flex;
+  gap: 0.6rem;
+  padding-bottom: 0.5rem;
+  overflow-x: auto;
+}
+
+.thumbs button {
+  flex: 0 0 auto;
+  width: 120px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.thumbs button[aria-current="true"],
+.thumbs button:hover {
+  border-color: var(--amber);
+  opacity: 1;
+}
+
+/* What we built */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+/* Photos */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.gallery figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--navy);
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.gallery figcaption {
+  padding: 0.7rem 1rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Team */
+.team {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--navy);
+  text-align: center;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border: 3px solid var(--amber);
+  border-radius: 50%;
+  color: var(--amber);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.team h3 {
+  font-size: 1.1rem;
+}
+
+.team a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Resources */
+.links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.link-card {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--navy);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.link-card:hover {
+  border-color: var(--amber);
+  transform: translateY(-2px);
+}
+
+.link-card h3 {
+  margin-bottom: 0.4rem;
+  color: var(--sky);
+  font-size: 1.08rem;
+}
+
+.link-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Footer */
+.footer {
+  margin-top: 5rem;
+  padding: 2.5rem 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.footer strong {
+  color: var(--amber);
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-top: 3rem;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .steps,
+  .cards,
+  .team,
+  .links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .nav nav {
+    display: none;
+  }
+
+  .steps,
+  .cards,
+  .links,
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .deck-btn {
+    width: 2.4rem;
+    height: 2.4rem;
+    font-size: 1.6rem;
+  }
+}

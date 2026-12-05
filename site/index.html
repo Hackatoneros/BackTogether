@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BackTogether · Leukerbad Robotics Hackathon 2026</title>
+    <meta
+      name="description"
+      content="A drone finds the lost child. A robot stays with them until their family arrives. Built in three days at the Leukerbad Robotics Hackathon 2026."
+    />
+    <meta property="og:title" content="BackTogether · Leukerbad Robotics Hackathon 2026" />
+    <meta
+      property="og:description"
+      content="A drone finds the lost child. A robot stays with them until their family arrives."
+    />
+    <meta property="og:image" content="img/team-demo.jpg" />
+    <meta name="theme-color" content="#1b1f3b" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="brand" href="#top" aria-label="BackTogether, back to top">
+        <img src="favicon.svg" alt="" width="28" height="28" />
+        <span>Back Together</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#demo">Demo</a>
+        <a href="#how">How it works</a>
+        <a href="#pitch">Pitch deck</a>
+        <a href="#tech">Tech</a>
+        <a href="#team">Team</a>
+        <a href="#resources">Code</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">Leukerbad Robotics Hackathon 2026 · Resilient &amp; Safe City</p>
+          <h1>Whoever you lost,<br />we bring you <span>back together.</span></h1>
+          <p class="lead">
+            A drone finds and identifies a lost child from the air. A ground robot reaches them,
+            stays with them and opens a video call with their parents until they arrive. Built in
+            three days and shown live with real robots.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#demo">Watch the demo</a>
+            <a class="button" href="#pitch">See the pitch deck</a>
+            <a class="button" href="https://github.com/Hackatoneros/BackTogether">GitHub repository</a>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img
+            src="img/team-demo.jpg"
+            alt="The six team members around the laptop with the pitch and the robot's screen showing its face"
+            width="1600"
+            height="1200"
+          />
+        </figure>
+      </section>
+
+      <section class="stats" aria-label="Key numbers">
+        <div><strong>3 days</strong><span>from idea to live demo</span></div>
+        <div><strong>2 robots</strong><span>a drone and a ground robot, working as one</span></div>
+        <div><strong>0 SDKs</strong><span>the drone's protocol, reverse-engineered by us</span></div>
+        <div><strong>1 photo</strong><span>is all a parent sends, no app or account</span></div>
+      </section>
+
+      <section id="demo" class="section">
+        <p class="eyebrow">Demo</p>
+        <h2>See it working</h2>
+        <p class="section-lead">
+          The full run with the real robots: the parent sends a photo, the drone finds the child,
+          the robot drives to him, greets him by name and opens the video call with his parent.
+        </p>
+        <div class="video">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/EdFg0o63MuE"
+            title="BackTogether demo video"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p class="note">
+          Can't see the player?
+          <a href="https://youtu.be/EdFg0o63MuE">Watch it on YouTube</a>.
+        </p>
+      </section>
+
+      <section id="how" class="section">
+        <p class="eyebrow">How it works</p>
+        <h2>Find from the air, care on the ground</h2>
+        <ol class="steps">
+          <li>
+            <span class="num">1</span>
+            <h3>The parent sends a photo</h3>
+            <p>From a web page on their phone: the child's name and a few photos. No app, no account.</p>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <h3>The drone searches</h3>
+            <p>It takes off, flies a lawnmower sweep and recognises <em>that</em> child by face in its live video.</p>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <h3>It locates the child</h3>
+            <p>Hovering above them, it sends the child's position to the ground robot.</p>
+          </li>
+          <li>
+            <span class="num">4</span>
+            <h3>The robot drives there</h3>
+            <p>With SLAM and obstacle avoidance, then turns and searches until it sees the child's face.</p>
+          </li>
+          <li>
+            <span class="num">5</span>
+            <h3>It stays with the child</h3>
+            <p>A voice agent greets them by name and talks with them; the parents get a notification and a video call opens on the robot's screen.</p>
+          </li>
+          <li>
+            <span class="num">6</span>
+            <h3>The drone comes home</h3>
+            <p>It flies back and lands on the robot, ready for the next search.</p>
+          </li>
+        </ol>
+        <div class="why">
+          <h3>Why two robots?</h3>
+          <p>
+            The drone is fast and sees everything from above, but its battery lasts minutes and it
+            cannot stay at eye level with a scared child. The ground robot is slow and sees little,
+            but it can stay as long as needed, talk, show a face and hold a call.
+            <strong>Each one does what the other cannot</strong>, and the drone lives on the robot:
+            it takes off from it and lands back on it (a <em>marsupial</em> design).
+          </p>
+        </div>
+      </section>
+
+      <section id="pitch" class="section">
+        <p class="eyebrow">Pitch deck</p>
+        <h2>Our final presentation</h2>
+        <div class="deck" aria-roledescription="carousel" aria-label="Pitch deck slides">
+          <div class="deck-frame">
+            <img id="slide" src="img/slides/slide-01.webp" alt="Pitch deck, slide 1 of 18" width="1600" height="900" />
+            <button class="deck-btn prev" type="button" aria-label="Previous slide">‹</button>
+            <button class="deck-btn next" type="button" aria-label="Next slide">›</button>
+          </div>
+          <div class="deck-bar">
+            <span id="slide-count" aria-live="polite">1 / 18</span>
+            <a class="button small" href="backtogether-pitch.pdf" download>Download PDF</a>
+          </div>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+      </section>
+
+      <section id="tech" class="section">
+        <p class="eyebrow">Under the hood</p>
+        <h2>What we built</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>A closed drone, reverse-engineered</h3>
+            <p>
+              The HoverAir X1 only works with its phone app: no SDK, no API. We decompiled the app
+              and captured its traffic to rebuild the protocol (Bluetooth LE commands, UDP sticks,
+              Wi-Fi RPC, live H.264 video), then wrote our own Python SDK on top of it.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Autonomy with one camera</h3>
+            <p>
+              The drone reports position at 1 Hz with no compass or attitude. We estimate heading
+              from the video, the camera tilt from the gimbal commands and wall distance from a
+              single camera, behind a safety layer where STOP always wins.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Search that covers the whole area</h3>
+            <p>
+              A lawnmower sweep with lane spacing from the camera footprint and a live coverage
+              map. In our simulator: 100% coverage of a 30 × 20 m hall in about 11 minutes, with
+              no wall hits.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Recognising one specific person</h3>
+            <p>
+              Offline, CPU-only open models: YuNet and SFace match faces against the family's
+              photos, YOLOX tracks the body once the camera looks straight down. About 60 ms per
+              frame on a laptop.
+            </p>
+          </article>
+          <article class="card">
+            <h3>A ground robot that navigates</h3>
+            <p>
+              ROS on the Bobac robot: SLAM and navigation to a goal in an unknown space, a server
+              that turns the drone's report into a goal, a face search on arrival and a state
+              machine every node follows.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Care for a scared child</h3>
+            <p>
+              A Gemini Live speech-to-speech agent with a child-safety prompt, a push notification
+              to the parents with one <em>Join</em> button, and a Jitsi video call that opens full
+              screen on the robot.
+            </p>
+          </article>
+        </div>
+        <div class="privacy">
+          <h3>Privacy by design</h3>
+          <p>
+            <strong>We don't watch the crowd. We look for the one person a family asks us to find.</strong>
+            The search uses only the family's photos, strangers are never identified, and the
+            models run offline on the laptop: no video goes to the cloud.
+          </p>
+        </div>
+      </section>
+
+      <section id="photos" class="section">
+        <p class="eyebrow">Photos</p>
+        <h2>Three days in Leukerbad</h2>
+        <div class="gallery">
+          <figure>
+            <img src="img/team-night.jpg" alt="The team coding late at night at the hackathon tables" loading="lazy" width="1600" height="1200" />
+            <figcaption>Late-night coding in the sports hall</figcaption>
+          </figure>
+          <figure>
+            <img src="img/drone-build.jpg" alt="Team members working on the HoverAir X1 drone, with the Bobac robot behind" loading="lazy" width="1600" height="1200" />
+            <figcaption>Preparing the HoverAir X1 drone</figcaption>
+          </figure>
+          <figure>
+            <img src="img/robot-setup.jpg" alt="Two team members sitting on the floor setting up the Bobac robot" loading="lazy" width="1600" height="1200" />
+            <figcaption>Setting up the Bobac ground robot</figcaption>
+          </figure>
+          <figure>
+            <img src="img/team-selfie.jpg" alt="Selfie of the six team members in the hall" loading="lazy" width="1600" height="1200" />
+            <figcaption>The team</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="team" class="section">
+        <p class="eyebrow">Team</p>
+        <h2>Who built it</h2>
+        <p class="section-lead">Six students from Comillas ICAI and IE University.</p>
+        <ul class="team">
+          <li>
+            <span class="avatar" aria-hidden="true">GR</span>
+            <h3>Guillermo Ruiz de Azúa</h3>
+            <a href="https://www.linkedin.com/in/gruizdeazua/">LinkedIn</a>
+          </li>
+          <li>
+            <span class="avatar" aria-hidden="true">JC</span>
+            <h3>Jorge Carnicero</h3>
+            <a href="https://www.linkedin.com/in/jorge-carnicero/">LinkedIn</a>
+          </li>
+          <li>
+            <span class="avatar" aria-hidden="true">AG</span>
+            <h3>Andrés Gil Vicente</h3>
+            <a href="https://www.linkedin.com/in/andresgilvicente/">LinkedIn</a>
+          </li>
+          <li>
+            <span class="avatar" aria-hidden="true">LE</span>
+            <h3>Liam Esgueva</h3>
+            <a href="https://www.linkedin.com/in/liamesgueva/">LinkedIn</a>
+          </li>
+          <li>
+            <span class="avatar" aria-hidden="true">RS</span>
+            <h3>Rodrigo Sagastegui</h3>
+            <a href="https://www.linkedin.com/in/rodrigosagastegui/">LinkedIn</a>
+          </li>
+          <li>
+            <span class="avatar" aria-hidden="true">GO</span>
+            <h3>Gregorio Orlando</h3>
+            <a href="https://www.linkedin.com/in/gregorio-orlando-a482b8295/">LinkedIn</a>
+          </li>
+        </ul>
+      </section>
+
+      <section id="resources" class="section">
+        <p class="eyebrow">Resources</p>
+        <h2>Code and documentation</h2>
+        <div class="links">
+          <a class="link-card" href="https://github.com/Hackatoneros/BackTogether">
+            <h3>GitHub repository</h3>
+            <p>All the code we demoed: drone, robot, web app and the full README.</p>
+          </a>
+          <a class="link-card" href="https://github.com/Hackatoneros/BackTogether/blob/main/drone/README.md">
+            <h3>Drone protocol and SDK</h3>
+            <p>How we talk to the HoverAir X1 without its app, and the Python SDK on top.</p>
+          </a>
+          <a class="link-card" href="https://github.com/Hackatoneros/BackTogether/blob/main/docs/PITCH.md">
+            <h3>Technical pitch notes</h3>
+            <p>The problem, the use cases and every technical piece in detail.</p>
+          </a>
+          <a class="link-card" href="app/">
+            <h3>The parents' web app</h3>
+            <p>The phone page a parent uses to start a search (demo mode, sends nothing).</p>
+          </a>
+          <a class="link-card" href="backtogether-pitch.pdf">
+            <h3>Pitch deck (PDF)</h3>
+            <p>The slides of our final presentation.</p>
+          </a>
+          <a class="link-card" href="https://youtu.be/EdFg0o63MuE">
+            <h3>Demo video</h3>
+            <p>The full live run on YouTube.</p>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        <strong>Back Together</strong> · Find. Reach. Connect.<br />
+        Leukerbad Robotics Hackathon 2026 (Robotics, XR and AI), track Resilient &amp; Safe City.
+      </p>
+    </footer>
+
+    <script src="deck.js"></script>
+  </body>
+</html>
