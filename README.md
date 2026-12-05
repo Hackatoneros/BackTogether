@@ -9,7 +9,11 @@
 | [Pitch deck](https://hackatoneros.github.io/BackTogether/backtogether-pitch.pdf) | Slides of our final presentation (PDF) |
 | [Parents' web app](https://hackatoneros.github.io/BackTogether/app/) | The page a parent uses to start a search (demo mode, sends nothing) |
 
-![The live demo: the parent's page, the drone's search, the robot reaching the child and the video call](docs/demo.gif)
+<br>
+
+<p align="center">
+  <img src="docs/demo.gif" alt="The live demo: the parent's page, the drone's search, the robot reaching the child and the video call">
+</p>
 
 *The demo, at 3× speed: the parent sends a photo, the drone finds Jorge, the robot drives to him,
 greets him by name and opens the video call with his parent. Until the parents join the call, the
