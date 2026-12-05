@@ -6,7 +6,7 @@
     <title>BackTogether · Leukerbad Robotics Hackathon 2026</title>
     <meta
       name="description"
-      content="A drone finds the lost child. A robot stays with them until their family arrives. Built in three days at the Leukerbad Robotics Hackathon 2026."
+      content="A drone finds the lost child. A robot stays with them until their family arrives. Built in three days; winner of the Resilient &amp; Safe City track at the Leukerbad Robotics, AI &amp; XR Hackathon 2026."
     />
     <meta property="og:title" content="BackTogether · Leukerbad Robotics Hackathon 2026" />
     <meta
@@ -69,13 +69,18 @@
         </svg>
         <span class="name">BackTogether</span>
       </a>
-      <nav aria-label="Sections">
+      <button class="index-toggle" type="button" aria-expanded="false" aria-controls="sections">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
+        <span>Index</span>
+      </button>
+      <nav id="sections" aria-label="Sections">
         <a href="#demo">Demo</a>
         <a href="#legend">How it works</a>
         <a href="#pitch">Pitch deck</a>
         <a href="#notes">Tech</a>
         <a href="#field">Photos</a>
         <a href="#team">Team</a>
+        <a href="#resources">Code</a>
         <a href="#thanks">Thanks</a>
       </nav>
       <p class="sheet-ref" aria-hidden="true">Leukerbad · 46°23′ N 7°38′ E</p>
@@ -152,8 +157,11 @@
                 Live the search
               </button>
               <a class="btn" href="#demo">Watch the demo</a>
+              <a class="btn btn-icon" href="https://github.com/Hackatoneros/BackTogether" aria-label="Code on GitHub" title="Code on GitHub">
+                <svg viewBox="0 0 16 16" aria-hidden="true" class="i-github"><path d="M8 0.2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.2-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.2 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2z" /></svg>
+              </a>
             </div>
-            <p class="imprint-line">Leukerbad Robotics Hackathon 2026 · Resilient &amp; Safe City</p>
+            <p class="imprint-line"><b>Winner</b> · Resilient &amp; Safe City track · Leukerbad Robotics, AI &amp; XR Hackathon 2026</p>
           </div>
 
           <figure class="inset mission" aria-labelledby="mission-title">
@@ -212,9 +220,51 @@
             <li><button type="button" data-step="1"><svg aria-hidden="true"><use href="#sym-drone" /></svg><span>The drone sweeps the hall</span></button></li>
             <li><button type="button" data-step="2"><svg aria-hidden="true" class="red"><use href="#sym-child" /></svg><span>It recognises that one child</span></button></li>
             <li><button type="button" data-step="3"><svg aria-hidden="true"><use href="#sym-robot" /></svg><span>The robot drives there</span></button></li>
-            <li><button type="button" data-step="4"><svg aria-hidden="true" class="red"><use href="#sym-phone" /></svg><span>It stays and calls the parents</span></button></li>
+            <li><button type="button" data-step="4"><svg aria-hidden="true" class="family"><use href="#sym-phone" /></svg><span>It stays and calls the parents</span></button></li>
             <li><button type="button" data-step="5"><svg aria-hidden="true"><use href="#sym-home" /></svg><span>The drone lands back on it</span></button></li>
           </ol>
+        </div>
+      </section>
+
+      <!-- The sheet's margin data: what was built, in figures that are all on record. -->
+      <section class="margin-data" aria-label="The project in figures">
+        <dl>
+          <div><dt>Place in the Resilient &amp; Safe City track</dt><dd>1<span>st</span></dd></div>
+          <div><dt>Robots that work as one</dt><dd>2</dd></div>
+          <div><dt>Of a 30 × 20 m hall seen, in about 11 min <small>(simulator)</small></dt><dd>100<span>%</span></dd></div>
+          <div><dt>Per frame to recognise a face, on a laptop</dt><dd><span>~</span>60<span> ms</span></dd></div>
+        </dl>
+      </section>
+
+      <section id="why" class="part" aria-labelledby="why-title">
+        <div class="part-head">
+          <h2 id="why-title">Nothing is harder than losing someone you love in a crowd.</h2>
+          <p>
+            You turn round, and they are not there. The first minutes are the hardest, for the family
+            and for the one who is lost: alone, scared, among strangers.
+          </p>
+        </div>
+        <div class="why">
+          <figure class="why-figures">
+            <dl>
+              <div><dt>of parents have lost a child at a crowded event</dt><dd>32<span>%</span></dd></div>
+              <div><dt>have lost a child for more than an hour</dt><dd>1<span> in </span>5</dd></div>
+              <div><dt>among parents of a child with special needs, lost at a crowded event</dt><dd><span>over </span>50<span>%</span></dd></div>
+            </dl>
+            <figcaption>
+              Source: <a href="https://www.safewise.com/resources/wearable-gps-tracking-devices-for-kids-guide/#Parent_survey_statistics">SafeWise survey</a>
+              of 1,000 parents of children aged 7 to 17, United States, October 2021.
+            </figcaption>
+          </figure>
+          <div class="beyond">
+            <h3>The same search, for anyone a family is looking for</h3>
+            <ol>
+              <li><b>Shown</b><span>A child lost at an event: built and run live in Leukerbad.</span></li>
+              <li><b>Next</b><span>An older relative with dementia who has wandered off: the same photo and the same search, then a calm voice and a familiar face on the robot's screen.</span></li>
+              <li><b>Next</b><span>A person with a disability separated from their group, who may not be able to ask for help.</span></li>
+            </ol>
+            <p class="beyond-note">Only the first is built. The others are where the same pipeline goes next.</p>
+          </div>
         </div>
       </section>
 
@@ -242,6 +292,30 @@
             ></iframe>
           </div>
         </figure>
+        <figure class="inset reel" aria-labelledby="reel-title">
+          <figcaption class="inset-head">
+            <span id="reel-title"><b>Field record</b> · four moments of the real run</span>
+            <span class="inset-note">Recorded at the hackathon, November 2026 · silent loops</span>
+          </figcaption>
+          <div class="reel-grid">
+            <figure>
+              <video src="media/drone-match.mp4" poster="media/drone-match.webp" muted loop playsinline preload="none" width="640" height="360"></video>
+              <figcaption><b>1</b> The drone recognises Jorge. The label is its own, live: <i>LOCKED</i>, about 60 ms a frame.</figcaption>
+            </figure>
+            <figure>
+              <video src="media/robot-drive.mp4" poster="media/robot-drive.webp" muted loop playsinline preload="none" width="640" height="360"></video>
+              <figcaption><b>2</b> The robot drives across the hall to him, round the mats and benches. Three times real speed.</figcaption>
+            </figure>
+            <figure>
+              <video src="media/robot-call.mp4" poster="media/robot-call.webp" muted loop playsinline preload="none" width="640" height="360"></video>
+              <figcaption><b>3</b> The video call opens on the robot's screen, with his family on the other end.</figcaption>
+            </figure>
+            <figure>
+              <video src="media/drone-lands.mp4" poster="media/drone-lands.webp" muted loop playsinline preload="none" width="640" height="360"></video>
+              <figcaption><b>4</b> The drone comes home: its camera on the landing pad on top of the robot.</figcaption>
+            </figure>
+          </div>
+        </figure>
         <div class="try-it">
           <p><b>Now be the parent.</b> Send the photo, watch the search through your own eyes, take the call.</p>
           <button class="btn btn-ink" type="button" data-experience>
@@ -254,34 +328,8 @@
       <section id="legend" class="part" aria-labelledby="legend-title">
         <div class="part-head">
           <h2 id="legend-title">How it works</h2>
-          <p>Find from the air, care on the ground. Six moves, two robots, one family.</p>
+          <p>The six steps play on the map above. Here: why it takes two robots, and what the map leaves out.</p>
         </div>
-        <dl class="key">
-          <div>
-            <dt><svg aria-hidden="true"><use href="#sym-phone" /></svg>The parent sends a photo</dt>
-            <dd>From a web page on their phone: the child's name and a few photos. No app, no account.</dd>
-          </div>
-          <div>
-            <dt><svg aria-hidden="true"><use href="#sym-drone" /></svg>The drone searches</dt>
-            <dd>It takes off, flies a lawnmower sweep and recognises <em>that</em> child by face in its live video.</dd>
-          </div>
-          <div>
-            <dt><svg aria-hidden="true" class="red"><use href="#sym-child" /></svg>It locates the child</dt>
-            <dd>Hovering above them, it sends the child's position to the ground robot.</dd>
-          </div>
-          <div>
-            <dt><svg aria-hidden="true"><use href="#sym-robot" /></svg>The robot drives there</dt>
-            <dd>With SLAM and obstacle avoidance, then turns and searches until it sees the child's face.</dd>
-          </div>
-          <div>
-            <dt><svg aria-hidden="true" class="red"><use href="#sym-phone" /></svg>It stays with the child</dt>
-            <dd>A voice agent greets them by name and talks with them; the parents get a notification and a video call opens on the robot's screen.</dd>
-          </div>
-          <div>
-            <dt><svg aria-hidden="true"><use href="#sym-home" /></svg>The drone comes home</dt>
-            <dd>It flies back and lands on the robot, ready for the next search.</dd>
-          </div>
-        </dl>
 
         <figure class="profile" aria-labelledby="profile-title">
           <figcaption>
@@ -294,37 +342,65 @@
               it takes off in front of it and lands back on it when the search is over.
             </p>
           </figcaption>
-          <svg class="profile-art" viewBox="0 0 640 264" role="img" aria-labelledby="profile-desc">
-            <desc id="profile-desc">
-              Cross-section: the drone high above the crowd sees a wide area; the robot on the ground
-              stands next to the child.
-            </desc>
-            <path class="view" d="M250 54 L110 214 H390 Z" />
-            <path class="ground" d="M0 214 H640" />
-            <path class="ticks" d="M0 214v6M80 214v6M160 214v6M240 214v6M320 214v6M400 214v6M480 214v6M560 214v6M640 214v6" />
-            <g class="crowd">
-              <circle cx="130" cy="206" r="5" /><circle cx="168" cy="206" r="5" /><circle cx="196" cy="206" r="5" />
-              <circle cx="330" cy="206" r="5" /><circle cx="364" cy="206" r="5" /><circle cx="430" cy="206" r="5" />
-              <circle cx="512" cy="206" r="5" /><circle cx="590" cy="206" r="5" />
-            </g>
-            <use href="#sym-drone" x="236" y="40" width="28" height="28" />
-            <use class="red" href="#sym-child" x="244" y="198" width="16" height="16" />
-            <use href="#sym-robot" x="270" y="188" width="28" height="28" />
-            <text class="label" x="276" y="44">DRONE</text>
-            <text class="note" x="276" y="60">fast · sees from above · minutes of battery</text>
-            <path class="leader" d="M284 222 V236" />
-            <text class="label" x="290" y="240">ROBOT</text>
-            <text class="note" x="290" y="256">slow · stays · talks · holds the call</text>
-          </svg>
+          <div class="profile-play">
+            <svg class="profile-art" viewBox="0 0 640 232" role="img" aria-labelledby="profile-desc">
+              <desc id="profile-desc">
+                Cross-section of the search: the drone takes off from the robot, sweeps above the crowd
+                and finds the child; the robot drives to the child while the drone lands back on it; the
+                robot stays with the child until the family arrives.
+              </desc>
+              <path class="view" d="M420 64 L280 214 H560 Z" />
+              <path class="ground" d="M0 214 H640" />
+              <path class="ticks" d="M0 214v6M80 214v6M160 214v6M240 214v6M320 214v6M400 214v6M480 214v6M560 214v6M640 214v6" />
+              <g class="crowd">
+                <circle cx="130" cy="206" r="5" /><circle cx="168" cy="206" r="5" /><circle cx="236" cy="206" r="5" />
+                <circle cx="300" cy="206" r="5" /><circle cx="352" cy="206" r="5" /><circle cx="470" cy="206" r="5" />
+                <circle cx="512" cy="206" r="5" /><circle cx="590" cy="206" r="5" />
+              </g>
+              <use class="pp-child" href="#sym-child" x="412" y="198" width="16" height="16" />
+              <circle class="pp-family" cx="448" cy="205" r="6" />
+              <use class="pp-robot" href="#sym-robot" x="378" y="188" width="28" height="28" />
+              <use class="pp-drone" href="#sym-drone" x="406" y="40" width="28" height="28" />
+            </svg>
+            <div class="profile-time">
+              <ol class="pt-phases" aria-hidden="true">
+                <li style="--at: 0">Search</li>
+                <li style="--at: 0.42">Found</li>
+                <li style="--at: 0.8">Call</li>
+              </ol>
+              <p class="pt-lane"><b>Drone</b><span class="pt-track"><span class="pt-bar" data-from="0" data-to="0.8"></span></span><i>fast · sees from above · minutes of battery</i></p>
+              <p class="pt-lane"><b>Robot</b><span class="pt-track"><span class="pt-bar" data-from="0.42" data-to="1"></span></span><i>slow · stays · talks · holds the call</i></p>
+              <input class="pt-scrub" type="range" min="0" max="1000" value="1000" aria-label="Time through the search" aria-describedby="pt-status" />
+              <p class="pt-status" id="pt-status" aria-live="polite">The robot stays with the child, on the call, until the family arrives.</p>
+            </div>
+          </div>
         </figure>
+        <dl class="key">
+          <div>
+            <dt><svg aria-hidden="true"><use href="#sym-phone" /></svg>No app, no account</dt>
+            <dd>The parent opens a web page on their phone and sends the child's name and a few photos.</dd>
+          </div>
+          <div>
+            <dt><svg aria-hidden="true" class="red"><use href="#sym-child" /></svg>Only the child they asked for</dt>
+            <dd>The drone compares the faces it sees with the family's photos and looks for no one else. It all runs offline, on a laptop.</dd>
+          </div>
+          <div>
+            <dt><svg aria-hidden="true" class="family"><use href="#sym-phone" /></svg>Someone stays with them</dt>
+            <dd>The robot greets the child by name and talks with them, and a video call with the parents opens on its screen.</dd>
+          </div>
+        </dl>
       </section>
 
       <section id="pitch" class="part" aria-labelledby="pitch-title">
-        <div class="part-head">
+        <div class="part-head" data-grid="E 7°37′40″">
           <h2 id="pitch-title">Pitch deck</h2>
           <p>Our final presentation, slide by slide. Arrow keys work while the deck is on screen.</p>
         </div>
-        <div class="deck" aria-roledescription="carousel" aria-label="Pitch deck slides">
+        <div class="inset deck" aria-roledescription="carousel" aria-label="Pitch deck slides">
+          <p class="inset-head">
+            <span><b>Detail C</b> · Pitch deck, final presentation</span>
+            <span class="inset-note">18 slides · Leukerbad, November 2026</span>
+          </p>
           <div class="deck-frame">
             <img id="slide" src="img/slides/slide-01.webp" alt="Pitch deck, slide 1 of 18" width="1600" height="900" />
           </div>
@@ -336,9 +412,10 @@
             <button class="btn deck-btn next" type="button" aria-label="Next slide">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
             </button>
+            <button class="btn deck-index" type="button" aria-expanded="false" aria-controls="thumbs">All slides</button>
             <a class="btn btn-ink" href="backtogether-pitch.pdf" download>Download the PDF</a>
           </div>
-          <div class="thumbs" id="thumbs" aria-label="Sheet index: all slides"></div>
+          <div class="thumbs" id="thumbs" aria-label="Sheet index: all slides" hidden></div>
         </div>
       </section>
 
@@ -363,22 +440,6 @@
               the video, the camera tilt from the gimbal commands and wall distance from a single camera,
               behind a safety layer where STOP always wins.
             </p>
-            <p class="spec">position 1 Hz · heading from video · STOP always wins</p>
-          </article>
-          <article>
-            <h3>Search that covers the whole area</h3>
-            <p>
-              A lawnmower sweep with lane spacing from the camera footprint and a live coverage map.
-            </p>
-            <p class="spec">simulator: 100% of a 30 × 20 m hall in about 11 min, no wall hits</p>
-          </article>
-          <article>
-            <h3>Recognising one specific person</h3>
-            <p>
-              Offline, CPU-only open models: YuNet and SFace match faces against the family's photos,
-              YOLOX tracks the body once the camera looks straight down.
-            </p>
-            <p class="spec">YuNet · SFace · YOLOX · about 60 ms per frame on a laptop</p>
           </article>
           <article>
             <h3>A ground robot that navigates</h3>
@@ -390,24 +451,67 @@
             <p class="spec">ROS 1 Noetic · gmapping · move_base · one shared state machine</p>
           </article>
           <article>
+            <h3>Search that covers the whole area</h3>
+            <p>
+              A lawnmower sweep with lane spacing from the camera footprint and a live coverage map.
+            </p>
+            <figure class="sweep">
+              <svg viewBox="0 0 300 200" role="img" aria-label="Simulator playback: four lanes across a 30 by 20 metre hall, the camera's footprint covering all of it">
+                <defs><clipPath id="sweep-clip"><rect width="300" height="200" /></clipPath></defs>
+                <path class="sweep-cover" clip-path="url(#sweep-clip)" d="M32 25H268V75H32V125H268V175H32" />
+                <path class="sweep-lane" d="M32 25H268V75H32V125H268V175H32" />
+                <rect class="sweep-hall" x="0.75" y="0.75" width="298.5" height="198.5" />
+                <circle class="sweep-head" cx="32" cy="175" r="5" />
+              </svg>
+              <figcaption>
+                <span><b class="sweep-pct">100</b>% covered</span>
+                <span><b class="sweep-min">11</b> min</span>
+                <button class="text-btn sweep-replay" type="button">Replay</button>
+              </figcaption>
+            </figure>
+            <p class="spec">simulator playback · 30 × 20 m hall · no wall hits</p>
+          </article>
+          <article>
+            <h3>Recognising one specific person</h3>
+            <p>
+              Offline, CPU-only open models, about 60 ms per frame on a laptop.
+            </p>
+            <ol class="match-steps">
+              <li><b>YuNet</b> finds every face in the frame</li>
+              <li><b>SFace</b> compares each with the family's photos</li>
+              <li class="is-match"><b>Match</b> only the child they asked for</li>
+              <li><b>YOLOX</b> keeps them in view from above</li>
+            </ol>
+          </article>
+          <article>
             <h3>Care for a scared child</h3>
             <p>
               A Gemini Live speech-to-speech agent with a child-safety prompt, a push notification to the
               parents with one <em>Join</em> button, and a Jitsi video call that opens full screen on the
               robot.
             </p>
-            <p class="spec">Gemini Live · push notification · Jitsi call</p>
           </article>
         </div>
-        <p class="privacy">
-          <strong>We don't watch the crowd. We look for the one person a family asks us to find.</strong>
-          The search uses only the family's photos, strangers are never identified, and the models run
-          offline on the laptop: no video goes to the cloud.
-        </p>
+        <div class="privacy">
+          <p>
+            <strong>We don't watch the crowd. We look for the one person a family asks us to find.</strong>
+            The search uses only the family's photos, strangers are never identified, and the models run
+            offline on the laptop: no video goes to the cloud.
+          </p>
+          <figure class="flow" aria-label="Where the data goes">
+            <ol>
+              <li class="flow-drone"><b>Drone</b><small>live video</small></li>
+              <li class="flow-phone"><b>Phone</b><small>name and photos</small></li>
+              <li class="flow-laptop"><b>Laptop</b><small>matching, offline</small></li>
+              <li class="flow-robot"><b>Robot</b><small>the child's position</small></li>
+            </ol>
+            <figcaption>The drone's video and the family's photos stay on the laptop.</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section id="field" class="part" aria-labelledby="field-title">
-        <div class="part-head">
+        <div class="part-head" data-grid="E 7°37′50″">
           <h2 id="field-title">Three days in Leukerbad</h2>
           <p>From the sports hall where we built it, coded it and showed it.</p>
         </div>
@@ -435,10 +539,16 @@
         </div>
       </section>
 
-      <section id="team" class="part" aria-labelledby="team-title">
-        <div class="part-head">
+      <section id="team" class="part part--imprint is-first" aria-labelledby="team-title">
+        <div class="part-head" data-grid="E 7°38′00″">
           <h2 id="team-title">Who built it</h2>
+          <p>Six students, three days in Leukerbad.</p>
         </div>
+        <div class="inset imprint">
+          <p class="inset-head">
+            <span><b>Imprint</b> · Team BackTogether</span>
+            <span class="inset-note">Winner, Resilient &amp; Safe City · built in three days</span>
+          </p>
         <ul class="credits">
           <li><span>Guillermo Ruiz de Azúa</span><a href="https://www.linkedin.com/in/gruizdeazua/">LinkedIn</a></li>
           <li><span>Jorge Carnicero</span><a href="https://www.linkedin.com/in/jorge-carnicero/">LinkedIn</a></li>
@@ -447,10 +557,25 @@
           <li><span>Rodrigo Sagastegui</span><a href="https://www.linkedin.com/in/rodrigosagastegui/">LinkedIn</a></li>
           <li><span>Gregorio Orlando</span><a href="https://www.linkedin.com/in/gregorio-orlando-a482b8295/">LinkedIn</a></li>
         </ul>
+        </div>
+        <figure class="inset press">
+          <figcaption class="inset-head">
+            <span><b>Press</b> · pomona.media, 15 November 2026</span>
+            <span class="inset-note">The one hackathon project in the report</span>
+          </figcaption>
+          <div class="press-body">
+            <img src="media/press-pomona.webp" width="1383" height="1135" loading="lazy" decoding="async"
+              alt="Clipping from the article: under the heading 'Students compete in the hackathon', a photo of the six of us around the robot, captioned 'These students are developing a special drone.'" />
+            <blockquote>
+              <p>“The drone is intended for use at large-scale events when a person goes missing: thanks to its built-in camera, the drone can identify missing persons on the basis of a photograph.”</p>
+              <footer>Fabian Franzen, “Science fiction in Leukerbad: the ‘Robot Carnival’ was all about technology”, pomona.media</footer>
+            </blockquote>
+          </div>
+        </figure>
       </section>
 
-      <section id="resources" class="part" aria-labelledby="resources-title">
-        <div class="part-head">
+      <section id="resources" class="part part--imprint" aria-labelledby="resources-title">
+        <div class="part-head" data-grid="E 7°38′10″">
           <h2 id="resources-title">Code and documentation</h2>
           <p>Everything we demoed, and the notes behind it.</p>
         </div>
@@ -476,8 +601,8 @@
         </ul>
       </section>
 
-      <section id="thanks" class="part thanks" aria-labelledby="thanks-title">
-        <div class="part-head">
+      <section id="thanks" class="part part--imprint thanks" aria-labelledby="thanks-title">
+        <div class="part-head" data-grid="E 7°38′20″">
           <h2 id="thanks-title">Acknowledgements</h2>
         </div>
         <div class="thanks-body">
@@ -498,6 +623,15 @@
             </p>
           </div>
         </div>
+      </section>
+
+      <!-- The sheet closes on the promise, not on a list: the brand line and one way back in. -->
+      <section class="sheet-close" aria-label="Back together">
+        <p>Whoever you came with, we bring you back&nbsp;together.</p>
+        <button class="btn btn-ink" type="button" data-experience>
+          <svg viewBox="0 0 16 16" aria-hidden="true" class="i-play-solid"><path d="M4 2.5v11l9-5.5z" /></svg>
+          Live the search
+        </button>
       </section>
     </main>
 
@@ -546,7 +680,7 @@
               </form>
 
               <div class="app-view" data-view="sent" hidden>
-                <h3>We're on it. The drone is lifting off.</h3>
+                <h3>We're on it. The drone is searching the hall.</h3>
                 <p class="app-muted">Stay where you are. You will soon get a notification with the video call.</p>
               </div>
 
@@ -556,7 +690,7 @@
                 <button class="app-primary app-join" type="button">Join the video call</button>
               </div>
 
-              <div class="app-view app-call" data-view="call" hidden>
+              <div class="app-view app-call" data-view="call" tabindex="-1" hidden>
                 <div class="call-feed">
                   <svg viewBox="0 0 160 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="80" cy="128" r="19" fill="#c9cbe0" /><path d="M42 200c3-28 18-44 38-44s35 16 38 44z" fill="#c9cbe0" /></svg>
                   <span class="call-tag">Robot camera · Hall A</span>
@@ -594,17 +728,33 @@
     <footer class="sheet-foot">
       <svg class="north" viewBox="0 0 24 40" aria-hidden="true"><path d="M12 2 20 30 12 24 4 30Z" /><text x="12" y="39">N</text></svg>
       <p>
-        <strong>BackTogether</strong> · Find. Reach. Connect. · Leukerbad Robotics Hackathon 2026
-        (Robotics, XR and AI), track Resilient &amp; Safe City.
+        <strong>BackTogether</strong> · Leukerbad Robotics, AI &amp; XR Hackathon 2026 · winner of the
+        Resilient &amp; Safe City track.
       </p>
       <p class="fine">Relief drawn for this page, not survey data. Detail A is a schematic of the demo.</p>
+      <svg class="scalebar" viewBox="0 0 240 46" role="img" aria-label="Scale bar, 1:25 000: 0 to 1000 metres">
+        <text class="sb-title" x="0" y="11">1:25 000</text>
+        <rect class="sb-ink" x="1" y="18" width="27.5" height="6" />
+        <rect class="sb-paper" x="28.5" y="18" width="27.5" height="6" />
+        <rect class="sb-ink" x="56" y="18" width="55" height="6" />
+        <rect class="sb-paper" x="111" y="18" width="110" height="6" />
+        <rect class="sb-frame" x="1" y="18" width="220" height="6" />
+        <text class="sb-num" x="1" y="40">0</text>
+        <text class="sb-num sb-mid" x="56" y="40">250</text>
+        <text class="sb-num sb-mid" x="111" y="40">500</text>
+        <text class="sb-num sb-end" x="221" y="40">1000 m</text>
+      </svg>
     </footer>
 
     <script src="theme.js"></script>
+    <script src="nav.js"></script>
     <script src="plan.js"></script>
     <script src="mission.js"></script>
     <script src="experience.js"></script>
     <script src="video.js"></script>
     <script src="deck.js"></script>
+    <script src="profile.js"></script>
+    <script src="notes.js"></script>
+    <script src="reel.js"></script>
   </body>
 </html>

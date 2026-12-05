@@ -31,13 +31,22 @@ for (let n = 1; n <= SLIDE_COUNT; n++) {
   thumbs.append(button);
 }
 
+// The sheet index of all slides folds away under the deck; one button opens it.
+const indexButton = document.querySelector(".deck-index");
+indexButton.addEventListener("click", () => {
+  const open = thumbs.hidden;
+  thumbs.hidden = !open;
+  indexButton.setAttribute("aria-expanded", String(open));
+});
+
 document.querySelector(".deck-btn.prev").addEventListener("click", () => show(current - 1));
 document.querySelector(".deck-btn.next").addEventListener("click", () => show(current + 1));
 
 document.addEventListener("keydown", (event) => {
   const deck = document.getElementById("pitch").getBoundingClientRect();
   const deckInView = deck.top < window.innerHeight && deck.bottom > 0;
-  if (!deckInView) return;
+  // Not while the simulation is open over the page, nor while someone types.
+  if (!deckInView || document.querySelector("dialog[open]") || event.target.closest?.("input, textarea")) return;
   if (event.key === "ArrowLeft") show(current - 1);
   if (event.key === "ArrowRight") show(current + 1);
 });

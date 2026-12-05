@@ -48,18 +48,19 @@ typography:
     fontWeight: 600
     letterSpacing: "0.12em"
 rounded:
-  print: "2px"
+  frame: "8px"
+  inner: "4px"
 spacing:
   xs: "0.6rem"
   sm: "1rem"
   md: "1.5rem"
   lg: "3rem"
-  section: "clamp(4.5rem, 10vw, 8rem)"
+  section: "clamp(5rem, 11vw, 9rem)"
 components:
   button-primary:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.map-paper}"
-    rounded: "{rounded.print}"
+    rounded: "{rounded.frame}"
     padding: "0.55rem 1.1rem"
     height: "2.75rem"
   button-primary-hover:
@@ -68,13 +69,13 @@ components:
   button-secondary:
     backgroundColor: "{colors.map-paper}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.print}"
+    rounded: "{rounded.frame}"
     padding: "0.55rem 1.1rem"
     height: "2.75rem"
   inset:
     backgroundColor: "{colors.map-paper}"
     textColor: "{colors.ink}"
-    rounded: "0px"
+    rounded: "{rounded.frame}"
 ---
 
 # Design System: BackTogether showcase
@@ -92,7 +93,7 @@ figure plates (photos), the imprint (team and acknowledgements).
 **Key Characteristics:**
 - Map paper, black ink, brown contours, lake blue, forest green; one survey red for search and finding.
 - Framed insets with a labelled head bar ("Detail A · …") instead of cards.
-- Hairline rules divide content; no floating rounded boxes.
+- Hairline rules divide content; framed insets, never floating cards.
 - Motion is linework drawing on, like a plotter; nothing else moves.
 
 ## Themes
@@ -143,16 +144,35 @@ Numerals are tabular everywhere (coordinates, slide numbers, scale bars).
 
 ### Hierarchy
 - Display: the title, clamp(2.4rem, 4.1vw, 4rem).
-- Headline: section heads, clamp(1.8rem, 4.4vw, 3.6rem), with a one-line standfirst beside them.
+- Headings come in three tiers, so the sheet has an order of reading:
+  - Poster: the why band only, clamp(2.4rem, 5.2vw, 4.5rem), tracking −0.04em.
+  - Headline: the parts that show the product (demo, how it works, pitch, tech, photos),
+    clamp(2.1rem, 4.2vw, 3.4rem), tracking −0.035em, beside a short standfirst.
+  - Imprint: the back matter (team, code, thanks, class `part--imprint`), clamp(1.5rem, 2.2vw,
+    1.9rem), set closer together like the credits block in a map's margin.
+  Never give the back matter the weight of the product.
 - Title: entry heads 1.15–1.2rem 700.
-- Body 1.0625rem / 1.6, measure under 60ch.
+- Body 1.125rem / 1.6, measure under 60ch.
 - Label 0.8–0.85rem narrow caps.
 
 ## Layout
 
-Page width min(1280px, 100% − 2 × gutter). Section heads sit on a 5/7 split above a 1px ink
-rule. Content runs in 2 or 3 hairline-divided columns (legend, notes, credits, sources) that
-collapse to one under 900px. Sections are separated by clamp(4.5rem, 10vw, 8rem).
+Page width min(1280px, 100% − 2 × gutter). Section heads sit on a 7/4 split (heading, then the
+standfirst, with a wide empty gutter between) above a 1.5px ink rule, and leave up to 4rem before
+the content. Content runs in 2 or 3 hairline-divided columns (legend, notes, credits, sources)
+with wide gutters, collapsing to one under 900px. Sections are separated by
+clamp(5rem, 11vw, 9rem); the imprint parts after the team sit closer, clamp(3.5rem, 6vw, 5rem).
+Air is part of the calm, so never tighten it to fit a screen.
+
+**Rhythm.** Tight where things belong together, long where the reading turns: the margin data
+sits close under the hero (it is the hero's margin); full section pauses between the parts that
+show the product; the credits (team and press, code, thanks) close up into one block; then one
+last long pause before the close, the brand line ("Whoever you came with, we bring you back
+together.") with one action, and the colophon. The page ends on the promise, never on a list.
+
+**The ink band.** One section, and only one (Why it matters), is a solid ink band bled to both
+edges, with paper type; inside it the role tokens turn over (`--band*`), and the accent lifts to
+`#ec5a4f` by day so it still reads on ink. Gold at night.
 
 ## Elevation & Depth
 
@@ -161,7 +181,11 @@ over the relief, carry a soft drop shadow (`0 30px 60px -30px rgba(27,27,24,.5)`
 
 ## Shapes
 
-Square corners. Buttons take a 2px print radius; frames take none.
+Soft corners, one radius (`--radius`, 8px) for frames and buttons alike: insets, the cartouche, the
+legend, the profile plate, every button and toggle. What sits inside a frame (the legend's rows,
+the play button, videos and photos) takes half (`--radius-inner`, 4px), so inner corners nest
+inside outer ones. Frames clip their content to the curve. Chosen by the team over square
+corners and 4px; nothing goes rounder than 8px, and nothing becomes a pill.
 
 ## Components
 
@@ -177,6 +201,9 @@ note on the right, then the content.
 Sticky sheet head: the eclipse mark and the wordmark in Sora 700, narrow spaced-caps links,
 coordinates, and the day/night switch (a 1px framed label with a half-disc icon, `aria-pressed`;
 it inverts when night is on). Under 640px the wordmark and the switch show only their icons.
+Under 760px the links fold into the sheet index: an "Index" button in the head opens them as a
+ruled list under it (a link, Escape or a tap outside closes it). On touch screens every control
+in the head, the timeline and the legend is at least 2.75rem.
 
 ### Mission scrubber (signature)
 Detail A plus the legend: a play/pause button, a range input and six legend buttons drive one
@@ -240,6 +267,53 @@ the phone is the robot's camera, drawn live from the same scene. The pieces both
 (hall, crowd, Bobac, drone) live in `scene3d.js`; the crowd and the parent's walk come from
 `plan.js`, so the two views always agree. Without it (reduced motion, no WebGL2) the split
 screen and the hall from above run as before.
+
+### Sections that move (one each, plotter linework, once when first on screen)
+With reduced motion each shows its finished state; controls stay plain buttons and ranges.
+- **How it works:** the six steps live only in the hero legend, which plays them on Detail A. This
+  section opens on "Why two robots", then three entries for what the map leaves out (no app, only
+  that child, someone stays). Say each thing once.
+- **Why two robots:** the cross-section runs on one clock (`profile.js`): the drone takes off from
+  the robot, sweeps, finds the child and lands back on the robot, which has driven there and stays
+  until the family (family colour) arrives. Two lanes under it (drone in the tech colour, robot in
+  ink) show who works when; a range drags the clock. No invented durations: only "minutes".
+- **What we built** (`notes.js`): the simulator's sweep over 30 × 20 m, coverage counted cell by
+  cell to 100% in about 11 min; the recognition steps light up in order and end on the one match
+  (red); the privacy note carries a legend-style diagram of where the data goes (drone and phone
+  into the laptop, one position out to the robot), whose links draw on. It claims only that the
+  drone's video and the family's photos stay on the laptop.
+- **Pitch deck:** an inset, "Detail C"; the 18-slide sheet index folds away behind "All slides".
+- **Team:** the imprint inset, names in Sora with LinkedIn.
+The call is the family's link, not the search: its phone icon takes `--family` (water by day,
+gold by night), never red.
+
+### The sheet carried to its foot (second half)
+The map world does not stop after the tech notes; it is carried by sheet details, not decoration:
+- **Grid eastings:** the rule under the heads of pitch, photos, team, code and thanks carries a
+  tick and its easting (E 7°37′40″ … E 7°38′20″), read further east as the page goes down, like
+  crossing a sheet. Narrow caps, contour ink, 0.75rem.
+- **Route on hover:** the code links and the team's LinkedIn links draw a red route under them on
+  hover or focus, ending on the find ring, as the drone's route is drawn on Detail A. On touch
+  they keep a plain underline.
+- **Plate selection:** a photo under the pointer gets a red frame set off the image and its
+  figure number in red.
+- **Scale bar:** the colophon carries a 1:25 000 scale bar (0–1000 m) beside the north arrow.
+
+### Margin data, why it matters, field record
+- **Margin data** (after the hero): one ruled row of four figures, the track win first, Sora numbers with narrow-caps
+  labels, like the data strip in a map's margin. Only figures we can stand behind; simulator
+  figures say "simulator".
+- **Why it matters** (`#why`, before the demo): one plain sentence as the heading ("Nothing is
+  harder than losing someone you love in a crowd."), then three survey figures, each with its
+  source line under them (SafeWise, 1,000 US parents, Oct 2021). Never an unsourced statistic.
+  Beside them, "the same search, for anyone a family is looking for": rows labelled `Shown` (built
+  and run live) or `Next` (not built), and a note saying so. Never pets.
+- **Field record** (in the demo): four short silent clips of the real run, a 2 × 2 grid (one
+  column on phones), each with a caption. They play muted only while on screen; with reduced
+  motion they wait with controls. No smiling robot faces: blur the screen if it shows one.
+- **Award and press:** the hero's imprint line opens with "Winner" in the accent. Under the team,
+  a "Press" inset carries the pomona.media clipping as printed, beside one quoted sentence that
+  describes the product correctly (the article calls the robot "a robot dog": never quote that).
 
 ## Do's and Don'ts
 

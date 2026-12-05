@@ -64,7 +64,7 @@ function reveal(object, share, perStep) {
 
 export function createHall3D(container, { svg, reducedMotion }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); // three canvases can share a phone's GPU during the call
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.domElement.className = "xp-canvas";

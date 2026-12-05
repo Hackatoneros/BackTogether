@@ -18,7 +18,7 @@
   const RETURN_MS = 2200;
   const WALK_MS = 9000; // your walk through the crowd to your child, after you join the call
   const PANELS_BACK_AT = 0.8; // share of the pull-out after which the hero's panels fade back in
-  const END_HOLD_MS = 2600; // "Back together." stays this long before the pull-out
+  const END_HOLD_MS = 6500; // "Back together." stays this long before the pull-out; pointing at it holds it
   const DEFAULT_NAME = "Mia";
   const AT_REST = "The robot waits at the entrance, with the drone docked on top.";
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -35,7 +35,7 @@
   const joinButton = $(".app-join");
   const caption = $(".xp-caption");
   const endCard = $(".xp-end");
-  const narrow = window.matchMedia("(max-width: 900px)");
+  const narrow = window.matchMedia("(max-width: 900px) and (max-aspect-ratio: 4/3)"); // as in styles.css
 
   // The hall: a copy of Detail A's plan, with its own clip id and no duplicate description.
   const svg = document.querySelector(".mission-map").cloneNode(true);
@@ -58,12 +58,13 @@
   function load3D() {
     loading3d ??= Promise.all([loadHall3D(), reducedMotion.matches ? null : loadHall3D("firstperson")])
       .then(([hallModule, eyesModule]) => {
-        if (!hallModule) return null;
-        hall3d = hallModule.createHall3D(planBox, { svg, reducedMotion });
-        planBox.classList.add("is-3d");
-        hall3d.setColours(dialog);
-        hall3d.layout(plan);
-        hall3d.update(plan.state(t));
+        if (hallModule) {
+          hall3d = hallModule.createHall3D(planBox, { svg, reducedMotion });
+          planBox.classList.add("is-3d");
+          hall3d.setColours(dialog);
+          hall3d.layout(plan);
+          hall3d.update(plan.state(t));
+        }
         if (eyesModule) {
           eyes = eyesModule.createEyes($(".xp-eyes"), { reducedMotion });
           eyes.attachCall($(".call-feed"));
@@ -140,6 +141,9 @@
     else eyes.setFocus(scene === "intro" ? 0.5 : scene === "apart" ? 0.36 : 0.64);
     if (dialog.open) startViews();
   }
+
+  // Crossing the breakpoint (a phone turned, a window resized) moves the phone: frame again.
+  narrow.addEventListener?.("change", () => setScene(stage.dataset.scene));
 
   function showView(name) {
     for (const view of dialog.querySelectorAll("[data-view]")) view.hidden = view.dataset.view !== name;
@@ -379,16 +383,21 @@
     const mine = run;
     notice.hidden = true;
     showView("call");
+    // The button just pressed is gone: keep the focus on the call, not on the page behind.
+    $(".app-call").focus({ preventScroll: true });
     setScene("together");
     // Through your eyes, you walk to your child while the call runs; the phone shows the robot's camera.
     await Promise.all([playTo(1, CALL_MS), eyes?.walk(WALK_MS)]);
     if (mine !== run) return;
     endCard.hidden = false;
+    endCard.querySelector(".btn").focus({ preventScroll: true });
     // With motion the scene pulls out by itself; otherwise the button takes you back.
-    if (reducedMotion.matches) return endCard.querySelector(".btn").focus();
+    if (reducedMotion.matches) return;
     endTimer = setTimeout(() => mine === run && returnToPage(), END_HOLD_MS);
   });
 
+  // A visitor still reading the end card keeps it: pointing at it cancels the pull-out.
+  endCard.addEventListener("pointerenter", () => clearTimeout(endTimer));
   $(".xp-back").addEventListener("click", () => returnToPage());
   $(".xp-close").addEventListener("click", () => dialog.close());
 

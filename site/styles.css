@@ -80,6 +80,12 @@
   --shadow: rgba(27, 27, 24, 0.45);
   --gold: #f2b33d;
   --moon: #1b1f3b;
+  /* The ink band: solid ink with paper type; the accent lifts so it still reads on ink. */
+  --band: #1b1b18;
+  --band-ink: #f8f8f4;
+  --band-ink-soft: #c9c7bd;
+  --band-rule: rgba(248, 248, 244, 0.22);
+  --band-accent: #ec5a4f;
 
   --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --display: "Sora", "Archivo", "Helvetica Neue", Arial, sans-serif;
@@ -88,8 +94,11 @@
 
   --page: min(1280px, 100% - 2 * var(--gutter));
   --gutter: clamp(1rem, 3.5vw, 2.5rem);
-  --space-section: clamp(4.5rem, 10vw, 8rem);
+  --space-section: clamp(5rem, 11vw, 9rem);
   --head-h: 3.25rem;
+  /* Rounded corners: frames and buttons share one radius; what sits inside them takes half. */
+  --radius: 8px;
+  --radius-inner: 4px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
 }
@@ -116,6 +125,11 @@
   --frame: #0b0d1e;
   --frame-hover: #1b1f3b;
   --shadow: rgba(0, 0, 0, 0.6);
+  --band: #1b1f3b;
+  --band-ink: #f5f4ef;
+  --band-ink-soft: #c9cbe0;
+  --band-rule: rgba(154, 163, 216, 0.28);
+  --band-accent: #f2b33d;
   color-scheme: dark;
 }
 
@@ -138,7 +152,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font);
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.6;
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
@@ -185,6 +199,13 @@ h3 {
 
 p {
   margin: 0;
+}
+
+p,
+li,
+dd,
+figcaption {
+  text-wrap: pretty;
 }
 
 .sprite {
@@ -256,7 +277,7 @@ p {
   min-height: 2.25rem;
   padding: 0.3rem 0.75rem;
   border: 1px solid var(--ink);
-  border-radius: 2px;
+  border-radius: var(--radius);
   background: transparent;
   color: var(--ink);
   font: inherit;
@@ -309,6 +330,140 @@ p {
   white-space: nowrap;
   text-decoration: none;
   padding-block: 0.6rem;
+}
+
+/* On a phone the sections fold into the sheet index, opened from the head. */
+.index-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-left: auto;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-stretch: var(--narrow);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.index-toggle svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.index-toggle[aria-expanded="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (max-width: 760px) {
+  .index-toggle {
+    display: inline-flex;
+  }
+
+  .sheet-head nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 0 var(--gutter) 0.5rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--ink);
+    box-shadow: 0 30px 60px -30px var(--shadow);
+    font-size: 0.9rem;
+  }
+
+  .sheet-head.is-open nav {
+    display: flex;
+  }
+
+  .sheet-head nav a {
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .sheet-head nav a:last-child {
+    border-bottom: 0;
+  }
+
+  .sheet-head .theme-toggle {
+    margin-left: 0;
+  }
+}
+
+/* Touch: every control in the head is a full finger wide. */
+@media (pointer: coarse) {
+  .credits a,
+  .mission-controls .play,
+  .wordmark {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+
+  .credits a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    /* No hover on touch: a plain underline that stays with the word in the taller target. */
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .credits a::after {
+    display: none;
+  }
+
+  /* Links inside a line of text: a finger-high hit area that does not move the line. */
+  .why-figures figcaption a,
+  .inset-note a {
+    padding-block: 0.75rem;
+    margin-block: -0.75rem;
+  }
+
+  .sheet-head nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .theme-toggle {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    justify-content: center;
+  }
+
+  .wordmark {
+    min-height: 2.75rem;
+  }
+
+  /* The timeline keeps its thin track but takes a finger-high strip to grab. */
+  .mission-controls .scrub {
+    height: 2.75rem;
+    margin-block: -0.5rem;
+  }
+
+  .legend li button {
+    min-height: 2.75rem;
+  }
+
+  .profile-time .pt-scrub {
+    height: 2.75rem;
+    margin-block: -0.5rem;
+  }
 }
 
 .sheet-ref {
@@ -471,6 +626,11 @@ p {
   color: var(--ink-soft);
 }
 
+.imprint-line b {
+  color: var(--red);
+  font-weight: 700;
+}
+
 /* Buttons: printed labels, not pills. */
 .btn {
   display: inline-flex;
@@ -480,7 +640,7 @@ p {
   min-height: 2.75rem;
   padding: 0.55rem 1.1rem;
   border: 1.5px solid var(--ink);
-  border-radius: 2px;
+  border-radius: var(--radius);
   background: var(--paper);
   color: var(--ink);
   font: inherit;
@@ -521,6 +681,25 @@ p {
   margin: 0;
   background: var(--paper);
   border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  overflow: clip;
+}
+
+.cartouche,
+.legend,
+.profile {
+  border-radius: var(--radius);
+}
+
+.cartouche,
+.profile {
+  overflow: clip;
+}
+
+.reel-grid video,
+.press-body img,
+.plates img {
+  border-radius: var(--radius-inner);
 }
 
 .inset-head {
@@ -695,7 +874,7 @@ p {
   height: 2.5rem;
   padding: 0;
   border: 1.5px solid var(--ink);
-  border-radius: 2px;
+  border-radius: var(--radius-inner);
   background: var(--paper);
   color: var(--ink);
   cursor: pointer;
@@ -755,7 +934,7 @@ p {
   min-height: 2.6rem;
   padding: 0.35rem 0.6rem;
   border: 0;
-  border-radius: 2px;
+  border-radius: var(--radius-inner);
   background: transparent;
   color: var(--ink);
   font: inherit;
@@ -807,6 +986,12 @@ p {
   color: var(--red);
 }
 
+/* The call is the family's link, not the search: water by day, gold by night. */
+.legend svg.family,
+.key svg.family {
+  color: var(--family);
+}
+
 /* ---------- Parts of the sheet ---------- */
 
 .part {
@@ -819,17 +1004,44 @@ p {
 
 .part-head {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  /* Swiss poster split: the heading takes seven columns, the standfirst four, one left empty. */
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
   align-items: end;
-  gap: 1rem 3rem;
-  padding-bottom: 1.25rem;
-  margin-bottom: 2rem;
-  border-bottom: 1px solid var(--ink);
+  gap: 1.25rem clamp(2rem, 8vw, 8rem);
+  padding-bottom: 1.75rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1.5px solid var(--ink);
 }
 
 .part-head h2 {
-  font-size: clamp(1.8rem, 4.4vw, 3.4rem);
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  line-height: 1;
   letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+/* Three tiers of heading, so the sheet has an order of reading: the why band at poster scale,
+   the parts that show the product at headline scale, and the back matter (team, code, thanks)
+   at imprint scale, closer together, like the credits block in a map's margin. */
+.part--imprint {
+  padding-top: clamp(3.5rem, 6vw, 5rem);
+  scroll-margin-top: calc(1.25rem - clamp(3.5rem, 6vw, 5rem));
+}
+
+.part--imprint.is-first {
+  padding-top: var(--space-section);
+  scroll-margin-top: calc(1.25rem - var(--space-section));
+}
+
+.part--imprint .part-head {
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.75rem;
+}
+
+.part--imprint .part-head h2 {
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  letter-spacing: -0.025em;
 }
 
 .part-head p {
@@ -848,6 +1060,267 @@ p {
 
 .deck {
   max-width: max(22rem, calc((100svh - var(--head-h) - 17rem) * 16 / 9));
+}
+
+/* The sheet's margin data: the project in figures, set like the data printed in a map's margin.
+   Hairline cells, tabular numerals, the label under each; no cards. */
+/* Read as the hero's own margin, so it sits close under the map, not a section away. */
+.margin-data {
+  width: var(--page);
+  margin: clamp(1.75rem, 3.5vw, 3rem) auto 0;
+}
+
+.margin-data dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.margin-data div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  padding: 1.1rem 1.25rem 1.2rem;
+  border-left: 1px solid var(--rule);
+}
+
+.margin-data div:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.margin-data dd {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.margin-data dd span {
+  font-size: 0.55em;
+  letter-spacing: 0;
+}
+
+.margin-data dt {
+  max-width: 22ch;
+  font-stretch: var(--narrow);
+  font-weight: 600;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.margin-data small {
+  font-size: 1em;
+  text-transform: none;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 900px) {
+  .margin-data dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .margin-data div,
+  .margin-data div:first-child {
+    padding: 1rem 0.9rem 1rem 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .margin-data div:nth-child(-n + 2) {
+    border-top: 0;
+  }
+}
+
+/* Why it matters: the sheet's one band of solid ink, bled to both edges, so the reason the
+   product exists reads before anything else. Inside it the role tokens turn over. */
+#why {
+  --ink: var(--band-ink);
+  --ink-soft: var(--band-ink-soft);
+  --rule: var(--band-rule);
+  --red: var(--band-accent);
+  margin-top: var(--space-section);
+  padding-block: clamp(4.5rem, 10vw, 8rem);
+  background: var(--band);
+  color: var(--ink);
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
+  scroll-margin-top: 1.25rem;
+}
+
+#why .part-head h2 {
+  font-size: clamp(2.4rem, 5.2vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.why {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 3rem clamp(3rem, 7vw, 7rem);
+  align-items: start;
+}
+
+.why-figures {
+  margin: 0;
+}
+
+.why-figures dl {
+  display: grid;
+  margin: 0;
+  border-top: 1.5px solid var(--ink);
+}
+
+.why-figures div {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, auto) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.why-figures dd {
+  grid-row: 1;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.why-figures dd span {
+  font-size: 0.5em;
+  letter-spacing: 0;
+}
+
+.why-figures dt {
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+}
+
+.why-figures figcaption {
+  margin-top: 0.8rem;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.beyond h3 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.beyond ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1.5px solid var(--ink);
+}
+
+.beyond li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-soft);
+}
+
+.beyond li b {
+  padding-top: 0.15rem;
+  font-stretch: var(--narrow);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* What is built and what is next must never read alike. */
+.beyond li:not(:first-child) b {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.beyond li:first-child span {
+  color: var(--ink);
+}
+
+.beyond-note {
+  margin-top: 0.8rem;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 900px) {
+  .why {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The field record: the real run in four silent loops, each a plate with its caption. */
+.reel {
+  max-width: max(22rem, calc((100svh - var(--head-h) - 16rem) * 16 / 9));
+  margin: 1.5rem auto 0;
+}
+
+.reel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  padding: 1.5rem;
+}
+
+.reel-grid figure {
+  margin: 0;
+}
+
+.reel video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--frame);
+  border: 1px solid var(--ink);
+}
+
+.reel-grid figcaption {
+  margin-top: 0.5rem;
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.reel-grid figcaption b {
+  margin-right: 0.35rem;
+  font-style: normal;
+  font-stretch: var(--narrow);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .reel-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.75rem;
+  }
 }
 
 /* After the real run, the way into the simulation: one printed line under the video. */
@@ -902,7 +1375,7 @@ p {
   padding: 0.85rem 1.4rem;
   background: var(--frame);
   border: 1.5px solid currentColor;
-  border-radius: 2px;
+  border-radius: var(--radius);
   font-weight: 700;
   font-size: 1.05rem;
   transition: background-color 0.2s var(--ease-out);
@@ -933,13 +1406,13 @@ p {
 /* Legend, expanded */
 .key {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 3rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 4vw, 4rem);
   margin: 0;
 }
 
 .key > div {
-  padding: 1.1rem 0 1.25rem;
+  padding: 1.6rem 0 1.8rem;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -961,10 +1434,10 @@ p {
 .profile {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 2rem 3rem;
+  gap: 2rem 3.5rem;
   align-items: center;
-  margin: 3.5rem 0 0;
-  padding: 2rem;
+  margin: 0 0 clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(1.5rem, 3vw, 2.75rem);
   background: var(--paper-deep);
   border: 1.5px solid var(--ink);
 }
@@ -1009,17 +1482,117 @@ p {
   color: var(--red);
 }
 
-.profile-art .label {
-  font-size: 13px;
-  font-weight: 800;
-  font-stretch: var(--narrow);
-  letter-spacing: 0.16em;
-  fill: var(--ink);
+/* The cross-section runs on one clock: the lanes below say who is working when. */
+.profile-play {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
 }
 
-.profile-art .note {
-  font-size: 12.5px;
-  fill: var(--ink-soft);
+.profile-art .pp-drone,
+.profile-art .pp-robot {
+  color: var(--ink);
+}
+
+.profile-art .pp-child {
+  color: var(--crowd);
+  transition: color 0.4s var(--ease-out);
+}
+
+.profile-art .pp-child.is-found {
+  color: var(--red);
+}
+
+.profile-art .pp-family {
+  fill: var(--family);
+}
+
+.profile-time {
+  --lane-label: 4.25rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+}
+
+.pt-phases {
+  position: relative;
+  height: 1.3rem;
+  margin: 0 0 0 calc(var(--lane-label) + 0.75rem);
+  padding: 0;
+  list-style: none;
+  font-stretch: var(--narrow);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.pt-phases li {
+  position: absolute;
+  left: calc(var(--at) * 100%);
+  padding-left: 0.35rem;
+  border-left: 1px solid var(--ink-soft);
+  white-space: nowrap;
+}
+
+.pt-lane {
+  display: grid;
+  grid-template-columns: var(--lane-label) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.1rem 0.75rem;
+  margin: 0;
+}
+
+.pt-lane b {
+  font-stretch: var(--narrow);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pt-lane i {
+  grid-column: 2;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.pt-track {
+  position: relative;
+  height: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.pt-bar {
+  position: absolute;
+  bottom: -1px;
+  left: calc(var(--from, 0) * 100%);
+  width: calc((var(--now, 0) - var(--from, 0)) * 100%);
+  height: 0.5rem;
+  background: var(--ink);
+}
+
+.pt-lane:first-of-type .pt-bar {
+  background: var(--tech);
+}
+
+.pt-scrub {
+  width: calc(100% - var(--lane-label) - 0.75rem);
+  margin: 0.2rem 0 0 calc(var(--lane-label) + 0.75rem);
+  accent-color: var(--red);
+  cursor: pointer;
+}
+
+.profile .pt-lane,
+.profile .pt-status {
+  max-width: none;
+}
+
+.pt-status {
+  min-height: 3.2em;
+  margin: 0;
+  color: var(--ink);
 }
 
 /* Pitch deck as a sheet index */
@@ -1036,9 +1609,90 @@ p {
 
 .deck-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
-  margin-top: 0.9rem;
+  padding: 0.75rem 0.9rem;
+}
+
+/* Inside its inset the slide needs no frame of its own; the index hangs off the inset's edge. */
+.deck .deck-frame {
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+}
+
+.deck .thumbs {
+  margin: 0 -1px -1px 0;
+  border-left: 0;
+}
+
+/* "All slides" folds the index away: [hidden] must win over the grid display. */
+.thumbs[hidden] {
+  display: none;
+}
+
+.deck-index {
+  margin-left: auto;
+}
+
+.deck-index[aria-expanded="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* The imprint: the team set like the credits at the foot of a map sheet. */
+.imprint .credits {
+  padding: 0.4rem 1.25rem 0.6rem;
+}
+
+.imprint .credits li:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+/* Press: the clipping as printed, with the line that describes the product beside it. */
+.press {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.press-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 1.25rem;
+}
+
+.press-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+}
+
+.press blockquote {
+  margin: 0;
+}
+
+.press blockquote p {
+  font-family: var(--display);
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.press blockquote footer {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 900px) {
+  .press-body {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
 }
 
 .deck-bar .deck-btn {
@@ -1054,7 +1708,7 @@ p {
 }
 
 .deck-bar .btn-ink {
-  margin-left: auto;
+  margin-left: 0;
 }
 
 .thumbs {
@@ -1116,14 +1770,14 @@ p {
 .notes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 3rem;
+  gap: 0 clamp(2rem, 4.5vw, 4.5rem);
 }
 
 .notes article {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  padding: 1.4rem 0 1.6rem;
+  gap: 0.75rem;
+  padding: 2rem 0 2.25rem;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -1147,12 +1801,252 @@ p {
   letter-spacing: 0.03em;
 }
 
+/* The simulator's sweep, counted cell by cell: lanes in ink, the camera's footprint in the
+   search colour, the hall as a hairline frame. */
+.sweep {
+  margin: 0.4rem 0 0;
+}
+
+.sweep svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sweep-hall {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.sweep-cover {
+  fill: none;
+  stroke: var(--tech-soft);
+  stroke-width: 64;
+  stroke-linecap: square; /* the camera sees as far behind the first point as beside it */
+}
+
+.sweep-lane {
+  fill: none;
+  stroke: var(--tech);
+  stroke-width: 2;
+}
+
+.sweep-head {
+  fill: var(--ink);
+}
+
+.sweep figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  margin-top: 0.45rem;
+  font-stretch: var(--narrow);
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+}
+
+.sweep figcaption b {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.sweep-replay {
+  margin-left: auto;
+}
+
+/* A quiet action inside running text or a caption: printed caps, underlined. */
+.text-btn {
+  min-height: 2.75rem;
+  padding: 0 0.2rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.text-btn:hover {
+  color: var(--red);
+}
+
+/* Recognition in order: every face, then the family's photos, then the one match. */
+.match-steps {
+  display: grid;
+  gap: 0;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.match-steps li {
+  display: grid;
+  grid-template-columns: 4.2rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--rule);
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  transition: opacity 0.4s var(--ease-out), color 0.4s var(--ease-out);
+}
+
+.match-steps b {
+  font-stretch: var(--narrow);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.match-steps .is-match b,
+.match-steps .is-match {
+  color: var(--red);
+}
+
+.match-steps.is-waiting li:not(.is-on) {
+  /* Waiting rows stay readable: they wait in the secondary ink and light up in turn. */
+  opacity: 1;
+  color: var(--ink-soft);
+}
+
+.match-steps.is-waiting li:not(.is-on) b {
+  color: var(--ink-soft);
+}
+
 .privacy {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 2rem 4rem;
   margin-top: 3rem;
   padding: 1.75rem 0 0;
   border-top: 2px solid var(--ink);
-  max-width: 70ch;
   font-size: 1.1rem;
+  color: var(--ink-soft);
+}
+
+.privacy > p {
+  max-width: 62ch;
+}
+
+/* Where the data goes: the drone and the phone feed the laptop, the robot gets one position.
+   Drawn like a map legend; the links draw on, and nothing leads off the laptop to a cloud. */
+.flow {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.flow ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  gap: 2rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow li {
+  position: relative;
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.55rem 0.7rem;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  text-align: center;
+}
+
+.flow b {
+  font-stretch: var(--narrow);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.flow small {
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+
+.flow-drone {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.flow-phone {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.flow .flow-laptop {
+  grid-column: 2;
+  grid-row: 2;
+  border-width: 2.5px;
+}
+
+.flow-robot {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+/* The links: phone to laptop, laptop to robot (across), drone to laptop (down). */
+.flow-phone::after,
+.flow-laptop::after,
+.flow-drone::after {
+  content: "";
+  position: absolute;
+  background: var(--ink);
+  transition: scale 0.6s var(--ease-out);
+}
+
+.flow-phone::after,
+.flow-laptop::after {
+  top: 50%;
+  left: 100%;
+  width: 1.5rem;
+  height: 1.5px;
+  transform-origin: left;
+}
+
+.flow-drone::after {
+  top: 100%;
+  left: 50%;
+  width: 1.5px;
+  height: 2rem;
+  transform-origin: top;
+}
+
+.flow-laptop::after {
+  transition-delay: 0.5s;
+}
+
+.flow-drone::after {
+  transition-delay: 0.25s;
+}
+
+.flow.is-waiting .flow-phone::after,
+.flow.is-waiting .flow-laptop::after {
+  scale: 0 1;
+}
+
+.flow.is-waiting .flow-drone::after {
+  scale: 1 0;
+}
+
+.flow figcaption {
+  margin-top: 0.9rem;
+  font-style: italic;
+  font-size: 0.9rem;
   color: var(--ink-soft);
 }
 
@@ -1294,6 +2188,153 @@ p {
   color: var(--ink-soft);
 }
 
+/* ---------- The sheet's grid, carried into the second half ----------
+   Each section rule is a grid line of the sheet: a tick through the rule and its easting, read
+   further east as the page goes down, like crossing a 1:25 000 sheet. */
+.part-head[data-grid] {
+  position: relative;
+}
+
+.part-head[data-grid]::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  width: 1.5px;
+  height: 11px;
+  background: var(--ink);
+}
+
+.part-head[data-grid]::after {
+  content: attr(data-grid);
+  position: absolute;
+  right: 0.55rem;
+  bottom: -1.3rem;
+  font-stretch: var(--narrow);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--contour-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Links that lead somewhere draw a route under them, as the drone's route is drawn on Detail A:
+   a red line from the start of the word, ending on the find ring. */
+.sources span,
+.credits a {
+  position: relative;
+  background: linear-gradient(var(--red), var(--red)) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.45s var(--ease-out);
+}
+
+.credits a {
+  text-decoration: none;
+  background:
+    linear-gradient(var(--red), var(--red)) 0 100% / 0 2px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+}
+
+.sources span::after,
+.credits a::after {
+  content: "";
+  position: absolute;
+  right: -11px;
+  bottom: -3px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s 0.3s;
+}
+
+.sources a:hover span,
+.sources a:focus-visible span,
+.credits a:hover,
+.credits a:focus-visible {
+  background-size: 100% 2px, 100% 1px;
+}
+
+.sources a:hover span::after,
+.sources a:focus-visible span::after,
+.credits a:hover::after,
+.credits a:focus-visible::after {
+  opacity: 1;
+}
+
+/* A photo plate under the pointer is selected the way a sheet selects a detail: a red frame
+   set off the image, and its figure number in red. */
+.plate img {
+  outline: 1.5px solid transparent;
+  outline-offset: 5px;
+  transition: outline-color 0.2s, outline-offset 0.3s var(--ease-out);
+}
+
+.plate:hover img {
+  outline-color: var(--red);
+  outline-offset: 3px;
+}
+
+.plate:hover figcaption b {
+  color: var(--red);
+}
+
+/* The sheet's scale bar, in the colophon beside the north arrow. */
+.scalebar {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  width: 15rem;
+  overflow: visible;
+  font-stretch: var(--narrow);
+}
+
+.scalebar text {
+  font-size: 12px;
+  fill: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.scalebar .sb-title {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  fill: var(--ink);
+}
+
+.scalebar .sb-mid {
+  text-anchor: middle;
+}
+
+.scalebar .sb-end {
+  text-anchor: end;
+}
+
+.scalebar .sb-ink {
+  fill: var(--ink);
+}
+
+.scalebar .sb-paper {
+  fill: var(--paper);
+}
+
+.scalebar .sb-frame {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+@media (max-width: 640px) {
+  footer.sheet-foot {
+    grid-template-columns: auto 1fr;
+  }
+
+  .scalebar {
+    grid-column: 2;
+    grid-row: auto;
+    width: min(15rem, 100%);
+    margin-top: 0.75rem;
+  }
+}
+
 /* Acknowledgements */
 .thanks-body {
   display: grid;
@@ -1323,13 +2364,33 @@ p {
 }
 
 /* Sheet foot */
+/* The close: after the tight credits block, the page's last long pause, then the promise. */
+.sheet-close {
+  display: grid;
+  justify-items: start;
+  gap: 1.75rem;
+  width: var(--page);
+  margin-inline: auto;
+  padding-top: var(--space-section);
+}
+
+.sheet-close p {
+  max-width: 22ch;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
 .sheet-foot {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto 1fr auto;
   gap: 0.4rem 1.5rem;
   align-items: center;
   width: var(--page);
-  margin: var(--space-section) auto 0;
+  margin: clamp(3rem, 6vw, 5rem) auto 0;
   padding: 1.5rem 0 2.5rem;
   border-top: 1px solid var(--ink);
   font-size: 0.95rem;
@@ -1423,20 +2484,6 @@ p {
   .mission-controls {
     padding-block: 0.5rem 0.6rem;
   }
-
-  .part-head {
-    margin-bottom: 1.25rem;
-  }
-
-  .notes article {
-    gap: 0.4rem;
-    padding: 0.9rem 0 1rem;
-  }
-
-  .notes p {
-    font-size: 0.95rem;
-    line-height: 1.5;
-  }
 }
 
 /* Very short screens: the legend folds into two columns so the legend stays above the fold. */
@@ -1509,6 +2556,7 @@ p {
 
   .part-head,
   .profile,
+  .privacy,
   .thanks-body {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1517,6 +2565,10 @@ p {
   .credits,
   .sources {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .imprint .credits li:nth-last-child(2) {
+    border-bottom: 1px solid var(--rule);
   }
 
   .plates {
@@ -1600,6 +2652,21 @@ p {
 
 /* ---------- The way in: a map label led to hall A ---------- */
 
+.btn-icon {
+  width: 2.75rem;
+  padding: 0;
+}
+
+.btn-icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.btn .i-github {
+  fill: currentColor;
+  stroke: none;
+}
+
 .btn .i-play-solid {
   width: 0.8rem;
   height: 0.8rem;
@@ -1654,7 +2721,7 @@ p {
   gap: 0.6rem;
   padding: 0.5rem 0.85rem 0.5rem 0.5rem;
   border: 1.5px solid var(--ink);
-  border-radius: 2px;
+  border-radius: var(--radius);
   background: var(--ink);
   color: var(--paper);
   font: inherit;
@@ -1730,6 +2797,8 @@ p {
 }
 
 /* ---------- The search, lived: a full-screen simulation from the parent's side ----------
+   Narrow and upright screens stack the halves (experience.js matches the same query); a phone on
+   its side keeps them side by side, like a desktop.
    Two halves cut by one crack: the parent's phone and the hall from above. The halves part when
    the search starts and fit back together, edge into edge, when the call opens. */
 
@@ -2107,6 +3176,7 @@ p {
 
 .app-call {
   height: calc(100% - 4.6em);
+  outline: none; /* focused only to keep the keyboard on the call after Join, never by Tab */
   padding: 0;
 }
 
@@ -2246,7 +3316,7 @@ p {
   overflow: hidden;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 900px) and (max-aspect-ratio: 4/3) {
   /* Portrait: the hall on top, the phone below, the crack running across. */
   .xp-hall {
     bottom: auto;
@@ -2272,9 +3342,13 @@ p {
     left: var(--gutter);
   }
 
-  .xp-you .xp-tag,
-  .xp-sim {
+  .xp-you .xp-tag {
     display: none;
+  }
+
+  .xp-sim {
+    top: 1rem;
+    right: calc(var(--gutter) + 5rem);
   }
 
   .xp-end {
@@ -2355,7 +3429,8 @@ html.xp-open {
 
 .experience.is-fp .phone {
   position: relative;
-  width: 100%;
+  /* As tall as the stage allows, clear of the labels above and below it. */
+  width: min(100%, calc((100dvh - 8rem) * 9 / 18.5));
   transition: opacity 0.6s var(--ease-out), translate 0.8s var(--ease-out);
 }
 
@@ -2399,7 +3474,7 @@ html.xp-open {
   display: none;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 900px) and (max-aspect-ratio: 4/3) {
   /* Portrait: your view above, the app below; while apart, the hall from above takes the top. */
   .experience.is-fp .xp-you {
     top: 0;
@@ -2420,5 +3495,27 @@ html.xp-open {
     position: absolute;
     inset: auto 0 0;
     height: 57%;
+  }
+}
+
+/* A phone on its side: the halves stay side by side and the app fills the height, as it would. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .phone,
+  .experience.is-fp .phone {
+    width: min(22rem, 100%);
+    height: calc(100dvh - 3.4rem);
+    aspect-ratio: auto;
+    margin-top: 2.4rem;
+    padding: 0.35rem;
+    border-radius: 1.4rem;
+  }
+
+  .experience.is-fp .xp-you {
+    grid-template-columns: min(22rem, 40%);
+  }
+
+  .xp-card {
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
   }
 }
