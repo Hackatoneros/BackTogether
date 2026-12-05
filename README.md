@@ -2,6 +2,10 @@
 
 **A drone finds the lost child. A robot stays with them until their family arrives.**
 
+<p align="center">
+  <img src="docs/robot.gif" alt="The Bobac3 robot with its screen, turning around" width="560">
+</p>
+
 | Resource | Description |
 |---|---|
 | **[Project page](https://hackatoneros.github.io/BackTogether/)** | Overview of the project: demo video, pitch deck, photos and team |
@@ -17,7 +21,7 @@ screen, a head camera and two lidars.
 > vendor's code and manuals are not included, and every address, topic and password is a
 > placeholder (see [Placeholders](#placeholders)): it documents the system, it does not run as is.
 
-<br>
+## Real demo
 
 <p align="center">
   <img src="docs/demo.gif" alt="The live demo: the parent's page, the drone's search, the robot reaching the child and the video call">
