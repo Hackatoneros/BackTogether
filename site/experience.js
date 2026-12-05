@@ -16,6 +16,7 @@
   const SENDING_MS = 700;
   const DIVE_MS = 1100;
   const RETURN_MS = 2200;
+  const WALK_MS = 9000; // your walk through the crowd to your child, after you join the call
   const PANELS_BACK_AT = 0.8; // share of the pull-out after which the hero's panels fade back in
   const END_HOLD_MS = 2600; // "Back together." stays this long before the pull-out
   const DEFAULT_NAME = "Mia";
@@ -34,6 +35,7 @@
   const joinButton = $(".app-join");
   const caption = $(".xp-caption");
   const endCard = $(".xp-end");
+  const narrow = window.matchMedia("(max-width: 900px)");
 
   // The hall: a copy of Detail A's plan, with its own clip id and no duplicate description.
   const svg = document.querySelector(".mission-map").cloneNode(true);
@@ -47,23 +49,43 @@
   const plan = create(svg);
   const matchLabel = svg.querySelector(".found-label");
 
-  // The hall in 3D, fetched the first time someone heads for the button; without it the 2D plan stays.
+  // The hall in 3D, fetched the first time someone heads for the button; without it the 2D plan
+  // stays. With it, and with motion allowed, you also live the search through your own eyes
+  // (firstperson.js): without that, the phone and the hall from above split the screen as before.
   let hall3d = null;
+  let eyes = null;
   let loading3d = null;
   function load3D() {
-    loading3d ??= loadHall3D()
-      .then((module) => {
-        if (!module) return null;
-        hall3d = module.createHall3D(planBox, { svg, reducedMotion });
+    loading3d ??= Promise.all([loadHall3D(), reducedMotion.matches ? null : loadHall3D("firstperson")])
+      .then(([hallModule, eyesModule]) => {
+        if (!hallModule) return null;
+        hall3d = hallModule.createHall3D(planBox, { svg, reducedMotion });
         planBox.classList.add("is-3d");
         hall3d.setColours(dialog);
         hall3d.layout(plan);
         hall3d.update(plan.state(t));
-        if (dialog.open) hall3d.start();
+        if (eyesModule) {
+          eyes = eyesModule.createEyes($(".xp-eyes"), { reducedMotion });
+          eyes.attachCall($(".call-feed"));
+          eyes.setColours(dialog);
+          eyes.layout(plan);
+          eyes.update(plan.state(t));
+          dialog.classList.add("is-fp");
+          setScene(stage.dataset.scene);
+        }
+        if (dialog.open) startViews();
         return hall3d;
       })
       .catch(() => null);
     return loading3d;
+  }
+
+  // Only the views on screen are drawn: through your eyes the hall from above shows only while
+  // you wait apart.
+  function startViews() {
+    eyes?.start();
+    if (!eyes || stage.dataset.scene === "apart") hall3d?.start();
+    else hall3d?.stop();
   }
 
   let t = 0;
@@ -78,6 +100,7 @@
     // Drawn first: `hall3d?.update(...)` would skip its argument, and so the 2D plan, without 3D.
     const state = plan.render(t);
     hall3d?.update(state);
+    eyes?.update(state);
     caption.textContent = t === 0 ? AT_REST : STEPS[stepAt(t)].text;
   }
 
@@ -105,9 +128,17 @@
 
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, reducedMotion.matches ? 0 : ms));
 
+  // Scenes: intro (the opening card), phone (through your eyes, the app in your hand; only with the
+  // first-person view), apart (the crack open: you and the hall from above), together (closed).
   function setScene(scene) {
     stage.dataset.scene = scene;
     halves.forEach((half) => (half.inert = scene === "intro"));
+    if (!eyes) return;
+    eyes.setMode({ intro: "look", phone: "look", apart: "wait" }[scene] ?? "walk");
+    // Centre your view on the part of the screen left for it: beside the phone, or above it.
+    if (narrow.matches) eyes.setFocus(0.5, scene === "intro" ? 0.5 : 0.22);
+    else eyes.setFocus(scene === "intro" ? 0.5 : scene === "apart" ? 0.36 : 0.64);
+    if (dialog.open) startViews();
   }
 
   function showView(name) {
@@ -147,6 +178,7 @@
     setScene("intro");
     plan.setChild(randomChild());
     hall3d?.layout(plan);
+    eyes?.layout(plan);
     render();
   }
 
@@ -213,6 +245,9 @@
     clearTimeout(endTimer);
     const mine = run;
     if (reducedMotion.matches) return dialog.close();
+    // The 3D views hold their last frame on the way back: only the picture moves, which costs little.
+    eyes?.stop();
+    hall3d?.stop();
     dialog.classList.add("is-returning");
     if (!diving) {
       stage.style.transformOrigin = "50% 50%";
@@ -291,9 +326,11 @@
       await Promise.race([ready, wait(1500)]);
       hall3d?.setColours(dialog);
       hall3d?.update(plan.state(t));
+      eyes?.setColours(dialog);
+      eyes?.update(plan.state(t));
       document.documentElement.classList.add("xp-open");
       dialog.showModal();
-      hall3d?.start();
+      startViews();
     } finally {
       opening = false;
     }
@@ -305,8 +342,8 @@
   });
 
   $(".xp-begin").addEventListener("click", () => {
-    setScene("apart");
-    nameInput.focus();
+    setScene(eyes ? "phone" : "apart");
+    nameInput.focus({ preventScroll: true });
   });
 
   photoButton.addEventListener("click", () => {
@@ -330,6 +367,7 @@
     await wait(SENDING_MS);
     if (mine !== run) return;
     showView("sent");
+    if (eyes) setScene("apart");
     await playTo(ROBOT_ARRIVES, SEARCH_MS);
     if (mine !== run) return;
     caption.textContent = `The robot is with ${name}. It has told you, and waits for you to join.`;
@@ -342,7 +380,8 @@
     notice.hidden = true;
     showView("call");
     setScene("together");
-    await playTo(1, CALL_MS);
+    // Through your eyes, you walk to your child while the call runs; the phone shows the robot's camera.
+    await Promise.all([playTo(1, CALL_MS), eyes?.walk(WALK_MS)]);
     if (mine !== run) return;
     endCard.hidden = false;
     // With motion the scene pulls out by itself; otherwise the button takes you back.
@@ -355,6 +394,7 @@
 
   dialog.addEventListener("close", () => {
     hall3d?.stop();
+    eyes?.stop();
     reset();
     diveOut();
     document.documentElement.classList.remove("xp-open");

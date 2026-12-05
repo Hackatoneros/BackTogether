@@ -226,6 +226,20 @@ holds still.
 The phone reproduces the parents' app (`web/`) as it is, night and gold with its own radii
 (12px fields, pill buttons, a 2.6rem device); those values belong to the app, not to the sheet.
 With reduced motion there is no dive and every step jumps to its end state.
+**Through your own eyes** (`firstperson.js`, when WebGL2 is there and motion is allowed): the dive
+ends at eye height just inside the hall, in a crowd of about 80 faceless figures (legs, torso,
+head; one in six a child) that keep clear of the robot's and the parent's ways. The row of blocks
+stands 2.4 m there, above your eyes, so the far side of the hall stays out of sight (on the map it
+stays waist high). The camera runs on
+rails, with no free look (the hall from above beside it is where to watch the search): it looks
+round the hall, follows the drone and then the robot, never turning faster than 1 rad/s, and at the
+call walks you through the crowd to your child along a path on the floor, chevrons in the family
+colour flowing towards them. Your view fills the stage before and
+after the search; while the drone searches the crack opens on the hall from above. The call on
+the phone is the robot's camera, drawn live from the same scene. The pieces both 3D views share
+(hall, crowd, Bobac, drone) live in `scene3d.js`; the crowd and the parent's walk come from
+`plan.js`, so the two views always agree. Without it (reduced motion, no WebGL2) the split
+screen and the hall from above run as before.
 
 ## Do's and Don'ts
 

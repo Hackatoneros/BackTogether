@@ -2,12 +2,23 @@
 // the 2D plan, seen at an angle from above. It draws whatever plan.js says the mission is doing at
 // time t, so the 2D and 3D views can never disagree. Loaded on demand by experience.js.
 import * as THREE from "./vendor/three/three.module.min.js";
+import {
+  CRUISE,
+  HALF_H,
+  HALF_W,
+  HALL,
+  METRE,
+  buildDrone,
+  buildHall,
+  buildPeople,
+  buildRobot,
+  createMaterials,
+  paint,
+  readColours,
+  stageMachines,
+  toWorld,
+} from "./scene3d.js";
 
-const METRE = 10; // plan units per metre
-const HALL = { x: 40, y: 20, w: 300, h: 200 }; // in plan units
-const CRUISE = 4; // the drone's height while it searches, m
-const WALL = { height: 0.7, thickness: 0.16 };
-const ENTRANCE = [182, 206]; // the gap in the west wall, plan y
 // The camera's footprint across a lane, m: a little wider than the 6 m between lanes, so the
 // passes overlap and leave no strip of the hall unseen.
 const COVERAGE_WIDTH = 6.4;
@@ -20,43 +31,7 @@ const CLOSE_UP = { zoom: 4.4, seconds: 1.6, elevation: 0.72, side: 0.55 };
 // plan.js keeps the robot's route ROBOT_RADIUS clear of people, which covers this size.
 const ROBOT_SCALE = 2;
 const DRONE_SCALE = 2.4;
-// The Bobac's own colours (white shell, black lid, red band), the same by day and by night.
-const BOBAC = { shell: 0xeeeeea, lid: 0x1d1d1f, band: 0xc8102e, box: 0xdcdcd5, pad: 0xb8865a, target: 0xf6f6f2 };
-// The landing pad, centred across the lid in front of the box, where the drone rides (robot's own
-// metres, x forward).
-const PAD = { x: 0.12, y: 0.31, z: 0, size: 0.32 };
-
-const HALF_W = HALL.w / METRE / 2;
-const HALF_H = HALL.h / METRE / 2;
-
-// Plan (x, y) to world (x, z), centred on the hall; y is up.
-const toWorld = ([x, y], height = 0) =>
-  new THREE.Vector3((x - HALL.x - HALL.w / 2) / METRE, height, (y - HALL.y - HALL.h / 2) / METRE);
-
-// The page's colours, read from its custom properties, so the hall follows day and night.
-function readColours(element) {
-  const style = getComputedStyle(element);
-  const read = (name) => {
-    const value = style.getPropertyValue(name).trim();
-    const rgba = value.match(/rgba?\(([^)]+)\)/);
-    if (!rgba) return { color: new THREE.Color(value), alpha: 1 };
-    const [r, g, b, a = 1] = rgba[1].split(",").map(Number);
-    return { color: new THREE.Color(`rgb(${r}, ${g}, ${b})`), alpha: a };
-  };
-  return {
-    floor: read("--paper-deep"),
-    rule: read("--rule"),
-    ink: read("--ink"),
-    table: read("--paper"),
-    block: read("--block"),
-    crowd: read("--crowd"),
-    tech: read("--tech"),
-    techSoft: read("--tech-soft"),
-    accent: read("--red"),
-    family: read("--family"),
-    frame: read("--frame"),
-  };
-}
+const WALL_HEIGHT = 0.7; // low, as on the map, so the hall stays readable from above
 
 // A flat band along a route, `width` wide, revealed from its start with setDrawRange. Each
 // segment gets its own quad, so the lawnmower's sharp turns stay square instead of spiking.
@@ -113,75 +88,15 @@ export function createHall3D(container, { svg, reducedMotion }) {
   sun.shadow.bias = -0.0008;
   scene.add(sky, sun);
 
-  const materials = {};
-  const material = (name, options = {}) => (materials[name] = new THREE.MeshLambertMaterial(options));
-  material("floor");
-  material("wall");
-  material("table");
-  material("block");
-  material("crowd");
-  material("child");
-  for (const [name, color] of Object.entries(BOBAC)) material(`bobac-${name}`, { color });
-  material("screen");
-  material("drone");
-  material("rotor");
+  const materials = createMaterials();
   // Ribbons lie flat on the floor: drawn from both sides, as their winding depends on direction.
-  material("coverage", { transparent: true, depthWrite: false, side: THREE.DoubleSide });
-  material("route", { side: THREE.DoubleSide });
-  material("cone", { transparent: true, depthWrite: false, side: THREE.DoubleSide });
+  materials.coverage = new THREE.MeshLambertMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
+  materials.route = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
+  materials.cone = new THREE.MeshLambertMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
   materials.ring = new THREE.MeshBasicMaterial({ transparent: true, side: THREE.DoubleSide });
-  materials.edges = new THREE.LineBasicMaterial();
-  materials.grid = new THREE.LineBasicMaterial({ transparent: true });
   materials.trail = new THREE.LineBasicMaterial();
 
-  // A box on the floor, plan rect (x, y, w, h), with drawn edges like the map's linework.
-  function box([x, y, w, h], height, mat, group) {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w / METRE, height, h / METRE), mat);
-    mesh.position.copy(toWorld([x + w / 2, y + h / 2], height / 2));
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), materials.edges);
-    mesh.add(edges);
-    group.add(mesh);
-    return mesh;
-  }
-
-  // ---- The hall itself: built once, from the 2D plan's own geometry ----
-  const hall = new THREE.Group();
-  scene.add(hall);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(HALL.w / METRE, HALL.h / METRE), materials.floor);
-  floor.rotation.x = -Math.PI / 2;
-  floor.receiveShadow = true;
-  hall.add(floor);
-
-  const gridPoints = [];
-  for (let x = HALL.x + 50; x < HALL.x + HALL.w; x += 50) gridPoints.push(toWorld([x, HALL.y], 0.005), toWorld([x, HALL.y + HALL.h], 0.005));
-  for (let y = HALL.y + 50; y < HALL.y + HALL.h; y += 50) gridPoints.push(toWorld([HALL.x, y], 0.005), toWorld([HALL.x + HALL.w, y], 0.005));
-  hall.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(gridPoints), materials.grid));
-
-  const t = WALL.thickness * METRE;
-  const { x: hx, y: hy, w: hw, h: hh } = HALL;
-  for (const rect of [
-    [hx - t / 2, hy - t / 2, hw + t, t], // north
-    [hx - t / 2, hy + hh - t / 2, hw + t, t], // south
-    [hx + hw - t / 2, hy, t, hh], // east
-    [hx - t / 2, hy, t, ENTRANCE[0] - hy], // west, north of the entrance
-    [hx - t / 2, ENTRANCE[1], t, hy + hh - ENTRANCE[1]], // west, south of it
-  ]) {
-    box(rect, WALL.height, materials.wall, hall);
-  }
-
-  const rectOf = (el) => ["x", "y", "width", "height"].map((a) => Number(el.getAttribute(a)));
-  svg.querySelectorAll(".tables rect").forEach((el) => box(rectOf(el), 0.75, materials.table, hall));
-  svg.querySelectorAll(".barrier rect").forEach((el) => box(rectOf(el), 1.3, materials.block, hall));
-
-  const personShape = new THREE.CapsuleGeometry(0.24, 0.95, 4, 12);
-  svg.querySelectorAll(".people circle").forEach((el) => {
-    const person = new THREE.Mesh(personShape, materials.crowd);
-    person.position.copy(toWorld([Number(el.getAttribute("cx")), Number(el.getAttribute("cy"))], 0.68));
-    person.castShadow = true;
-    hall.add(person);
-  });
+  scene.add(buildHall(materials, { wallHeight: WALL_HEIGHT }));
 
   const child = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.5, 4, 10), materials.child);
   child.castShadow = true;
@@ -191,65 +106,9 @@ export function createHall3D(container, { svg, reducedMotion }) {
   ring.rotation.x = -Math.PI / 2;
   scene.add(ring);
 
-  // The ground robot, after the Bobac3 as we fitted it: a white round base with a black lid and a red
-  // band, an electronics box and a post at the back, a landscape screen with a webcam on top, and
-  // the drone's cardboard landing pad over the front left. Built in metres, facing +x.
-  const robot = new THREE.Group();
-  function part(geometry, name, [x, y, z], outline = true) {
-    const mesh = new THREE.Mesh(geometry, materials[name]);
-    mesh.position.set(x, y, z);
-    mesh.castShadow = true;
-    if (outline) mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 40), materials.edges));
-    robot.add(mesh);
-    return mesh;
-  }
-  part(new THREE.CylinderGeometry(0.24, 0.24, 0.26, 40), "bobac-shell", [0, 0.15, 0]);
-  part(new THREE.CylinderGeometry(0.243, 0.243, 0.014, 40), "bobac-band", [0, 0.25, 0], false);
-  part(new THREE.CylinderGeometry(0.241, 0.241, 0.03, 40), "bobac-lid", [0, 0.295, 0], false);
-  // The front's sensor eyes and slot.
-  for (const z of [-0.09, 0.09]) part(new THREE.CylinderGeometry(0.018, 0.018, 0.02, 12), "bobac-lid", [0.23, 0.13, z], false).rotation.z = Math.PI / 2;
-  part(new THREE.BoxGeometry(0.02, 0.022, 0.1), "bobac-lid", [0.235, 0.13, 0], false);
-  part(new THREE.BoxGeometry(0.17, 0.13, 0.19), "bobac-box", [-0.13, 0.375, 0]);
-  part(new THREE.BoxGeometry(0.05, 0.22, 0.11), "bobac-box", [-0.16, 0.55, 0]);
-  const head = new THREE.Group();
-  head.position.set(-0.14, 0.75, 0);
-  head.rotation.z = 0.17; // the screen leans back a little
-  robot.add(head);
-  const bezel = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.24, 0.37), materials["bobac-lid"]);
-  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.33, 0.2), materials.screen);
-  screen.rotation.y = Math.PI / 2;
-  screen.position.x = 0.014;
-  const webcam = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.08), materials["bobac-lid"]);
-  webcam.position.y = 0.135;
-  head.add(bezel, screen, webcam);
-  bezel.castShadow = true;
-  const pad = part(new THREE.BoxGeometry(PAD.size, 0.008, PAD.size), "bobac-pad", [PAD.x, PAD.y - 0.004, PAD.z]);
-  part(new THREE.BoxGeometry(PAD.size * 0.66, 0.003, PAD.size * 0.66), "bobac-target", [PAD.x, PAD.y + 0.001, PAD.z], false);
-  pad.receiveShadow = true;
-  robot.scale.setScalar(ROBOT_SCALE);
-  scene.add(robot);
-  const padLocal = new THREE.Vector3(PAD.x, PAD.y, PAD.z);
-
-  // The drone, a HoverAir X1: a flat square cage round four rotors.
-  const drone = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.035, 0.2), materials.drone);
-  drone.add(body);
-  const rotors = [];
-  const CAGE = 0.13; // half the cage's side, m
-  for (const [x, z, w, d] of [[CAGE, 0, 0.012, CAGE * 2], [-CAGE, 0, 0.012, CAGE * 2], [0, CAGE, CAGE * 2, 0.012], [0, -CAGE, CAGE * 2, 0.012]]) {
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(w, 0.03, d), materials.drone);
-    bar.position.set(x, 0, z);
-    drone.add(bar);
-  }
-  for (const [x, z] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
-    const rotor = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.006, 20), materials.rotor);
-    rotor.position.set(x * 0.068, 0.012, z * 0.068);
-    rotors.push(rotor);
-    drone.add(rotor);
-  }
-  drone.traverse((piece) => (piece.castShadow = true));
-  drone.scale.setScalar(DRONE_SCALE);
-  scene.add(drone);
+  const robot = buildRobot(materials, ROBOT_SCALE);
+  const drone = buildDrone(materials, DRONE_SCALE);
+  scene.add(robot, drone);
 
   // What the drone's camera takes in: a faint square pyramid from the drone down to its footprint.
   const sight = new THREE.ConeGeometry(COVERAGE_WIDTH / Math.SQRT2, 1, 4, 1, true);
@@ -261,6 +120,7 @@ export function createHall3D(container, { svg, reducedMotion }) {
   let coverage = null;
   let robotRoute = null;
   let trail = null;
+  let people = null;
   let childAt = new THREE.Vector3();
 
   function layout(plan) {
@@ -269,6 +129,12 @@ export function createHall3D(container, { svg, reducedMotion }) {
       scene.remove(old);
       old.geometry.dispose();
     }
+    if (people) {
+      scene.remove(people);
+      people.traverse((piece) => piece.geometry?.dispose());
+    }
+    people = buildPeople(materials, [...window.BackTogetherPlan.PEOPLE, ...plan.crowd()], { figures: false });
+    scene.add(people);
     const coveragePoints = plan.points("coverage").map((p) => toWorld(p));
     coverage = new THREE.Mesh(ribbon(coveragePoints, COVERAGE_WIDTH, 0.012), materials.coverage);
     coverage.userData.steps = coveragePoints.length - 1;
@@ -279,7 +145,7 @@ export function createHall3D(container, { svg, reducedMotion }) {
     robotRoute.userData.steps = robotPoints.length - 1;
 
     // The drone's track, drawn in the air at cruising height after the climb off the robot.
-    const dronePoints = plan.points("drone").map((p, i) => toWorld(p, i === 0 ? PAD.y * ROBOT_SCALE : CRUISE));
+    const dronePoints = plan.points("drone").map((p, i) => toWorld(p, i === 0 ? robot.userData.pad.y * ROBOT_SCALE : CRUISE));
     trail = new THREE.Line(new THREE.BufferGeometry().setFromPoints(dronePoints), materials.trail);
     trail.userData.steps = dronePoints.length;
 
@@ -294,23 +160,15 @@ export function createHall3D(container, { svg, reducedMotion }) {
   let colours = null;
   function setColours(element) {
     colours = readColours(element);
+    paint(materials, colours);
     const set = (name, key, extra = {}) => {
       materials[name].color.copy(colours[key].color);
       Object.assign(materials[name], extra);
     };
-    set("floor", "floor");
-    set("wall", "table");
-    set("table", "table");
-    set("block", "block");
-    set("crowd", "crowd");
-    set("drone", "tech");
-    set("rotor", "tech");
     set("route", "ink");
     set("coverage", "techSoft", { opacity: Math.min(0.5, colours.techSoft.alpha * 2.2) });
     set("cone", "tech", { opacity: 0.1 });
     set("ring", "accent");
-    set("edges", "ink");
-    set("grid", "rule", { opacity: Math.max(0.35, colours.rule.alpha) });
     set("trail", "tech");
     // Light colours follow the sheet: a warm day, a cool night.
     sky.color.copy(colours.table.color).lerp(new THREE.Color(0xffffff), 0.6);
@@ -411,24 +269,7 @@ export function createHall3D(container, { svg, reducedMotion }) {
     ring.material.opacity = s.locate;
     ring.scale.setScalar(2 - s.locate);
 
-    robot.position.copy(toWorld(s.robot));
-    robot.rotation.y = -s.heading;
-    const calling = s.call > 0.5;
-    materials.screen.color.copy(calling ? colours.family.color : colours.frame.color);
-    materials.screen.emissive.copy(calling ? colours.family.color : new THREE.Color(0)).multiplyScalar(calling ? 0.6 : 0);
-
-    // The drone leaves from the pad and comes back to it: near the robot it is pulled onto the pad.
-    robot.updateMatrixWorld();
-    const onPad = robot.localToWorld(padLocal.clone());
-    const deck = onPad.y;
-    const height = deck + (CRUISE - deck) * s.flight;
-    const landed = s.flight <= 0;
-    const at = toWorld(s.drone).add(onPad.clone().sub(robot.position).setY(0).multiplyScalar(1 - s.flight));
-    if (landed) at.copy(onPad);
-    drone.position.copy(at).setY(height + 0.04);
-    drone.rotation.y = robot.rotation.y;
-    const spin = landed || reducedMotion.matches ? 0 : seconds * 40;
-    rotors.forEach((rotor, i) => (rotor.rotation.y = spin * (i % 2 ? 1 : -1)));
+    const { at, height } = stageMachines({ robot, drone, materials, colours }, s, { seconds, still: reducedMotion.matches });
 
     cone.visible = s.flight > 0.9 && s.home === 0 && s.locate < 1;
     cone.scale.set(1, height, 1);

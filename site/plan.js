@@ -20,6 +20,14 @@ window.BackTogetherPlan = (() => {
   const ROOMY = 10; // within this much more, the route prefers to keep further off
   const CORNER = 10; // radius of the rounded turns
   const STOP_BESIDE = [16, 20]; // how far from the child the robot may stop
+  // The parent waits just inside the entrance, by the robot, and later walks to the child.
+  const PARENT = [52, 176];
+  const PARENT_BESIDE = [20, 24]; // how far from the child the parent stops, clear of the robot
+  // More people than the drone's map marks: the crowd a parent sees at eye level. They keep off the
+  // robot's and the parent's ways, and off the entrance.
+  const CROWD = 60; // with the 22 above, a full hall that still draws smoothly on a phone
+  const CROWD_SPACING = 8;
+  const ROUTE_CLEAR = 13;
   const DEFAULT_CHILD = [268, 112]; // Detail A's child
   // Where a child may be placed at random: across the blocks from the robot, off the tables.
   const CHILD_AREA = { x: [64, 286], y: [74, 132] };
@@ -58,11 +66,13 @@ window.BackTogetherPlan = (() => {
     return Math.hypot(Math.max(rx - x, 0, x - rx - rw), Math.max(ry - y, 0, y - ry - rh));
   }
 
-  // Free room around (x, y): to the nearest wall, piece of furniture or person (the child included).
-  function room(x, y, child) {
+  // Free room around (x, y): to the nearest wall, piece of furniture or person (the child included),
+  // or any `extra` round obstacle [x, y, radius].
+  function room(x, y, child, extra = []) {
     let r = Math.min(x - HALL.x, HALL.x + HALL.w - x, y - HALL.y, HALL.y + HALL.h - y);
     for (const rect of [...TABLES, ...BLOCKS]) r = Math.min(r, distanceToRect(x, y, rect));
     for (const [px, py] of [...PEOPLE, child]) r = Math.min(r, Math.hypot(px - x, py - y) - PERSON_RADIUS);
+    for (const [ox, oy, or] of extra) r = Math.min(r, Math.hypot(ox - x, oy - y) - or);
     return r;
   }
 
@@ -72,30 +82,30 @@ window.BackTogetherPlan = (() => {
   const node = (i, j) => [HALL.x + i * GRID, HALL.y + j * GRID];
 
   // A straight run the robot can take without coming closer than NEED to anything.
-  function clear(a, b, child) {
+  function clear(a, b, child, extra) {
     const steps = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2);
     for (let k = 0; k <= steps; k += 1) {
       const f = k / steps;
-      if (room(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, child) < NEED) return false;
+      if (room(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, child, extra) < NEED) return false;
     }
     return true;
   }
 
-  // Dijkstra from the robot's home over the free grid points; tight spots cost extra, so the route
-  // keeps to the middle of an aisle. Returns the cost and the way back from every reachable point.
-  function reach(child) {
+  // Dijkstra from `start` over the free grid points; tight spots cost extra, so the route keeps to
+  // the middle of an aisle. Returns the cost and the way back from every reachable point.
+  function reach(child, start, extra) {
     const n = COLS * ROWS;
     const cost = new Float64Array(n).fill(Infinity);
     const from = new Int32Array(n).fill(-1);
     const penalty = new Float64Array(n);
     for (let k = 0; k < n; k += 1) {
       const [x, y] = node(k % COLS, Math.floor(k / COLS));
-      const r = room(x, y, child);
+      const r = room(x, y, child, extra);
       penalty[k] = r < NEED ? Infinity : 1 + (2 * Math.max(0, NEED + ROOMY - r)) / ROOMY;
     }
-    const start = Math.round((ROBOT_HOME[1] - HALL.y) / GRID) * COLS + Math.round((ROBOT_HOME[0] - HALL.x) / GRID);
-    cost[start] = 0;
-    const heap = [[0, start]];
+    const first = Math.round((start[1] - HALL.y) / GRID) * COLS + Math.round((start[0] - HALL.x) / GRID);
+    cost[first] = 0;
+    const heap = [[0, first]];
     const push = (item) => {
       heap.push(item);
       for (let i = heap.length - 1; i > 0; ) {
@@ -143,12 +153,12 @@ window.BackTogetherPlan = (() => {
     return { cost, from };
   }
 
-  // Where the robot stops beside the child, and the grid points that lead there; null if the
-  // child cannot be reached without brushing someone.
-  function robotPath(child) {
-    const { cost, from } = reach(child);
+  // Where the robot (or the parent) stops beside the child, and the corners of the way there from
+  // `start`; null if the child cannot be reached without brushing someone.
+  function robotPath(child, { start = ROBOT_HOME, stops = STOP_BESIDE, extra = [] } = {}) {
+    const { cost, from } = reach(child, start, extra);
     let best = null;
-    for (const distance of STOP_BESIDE) {
+    for (const distance of stops) {
       for (let a = 0; a < 16; a += 1) {
         const angle = (a / 16) * Math.PI * 2;
         const i = Math.round((child[0] + Math.cos(angle) * distance - HALL.x) / GRID);
@@ -165,7 +175,7 @@ window.BackTogetherPlan = (() => {
     const corners = [grid[0]];
     for (let at = 0; at < grid.length - 1; ) {
       let next = grid.length - 1;
-      while (next > at + 1 && !clear(grid[at], grid[next], child)) next -= 1;
+      while (next > at + 1 && !clear(grid[at], grid[next], child, extra)) next -= 1;
       corners.push(grid[next]);
       at = next;
     }
@@ -199,6 +209,26 @@ window.BackTogetherPlan = (() => {
     return DEFAULT_CHILD;
   }
 
+  // The crowd around one run: seeded by the child's spot, so every view of the run agrees, and kept
+  // clear of the people already there, the furniture, the entrance and the ways that must stay open.
+  function crowdFor(child, ways) {
+    let seed = child[0] * 7919 + child[1] * 104729;
+    const random = () => {
+      seed = (seed * 16807) % 2147483647;
+      return seed / 2147483647;
+    };
+    const out = [];
+    const near = (list, [x, y], d) => list.some(([px, py]) => Math.hypot(px - x, py - y) < d);
+    for (let tries = 0; tries < 5000 && out.length < CROWD; tries += 1) {
+      const spot = [HALL.x + 6 + random() * (HALL.w - 12), HALL.y + 6 + random() * (HALL.h - 12)];
+      if ([...TABLES, ...BLOCKS].some((rect) => distanceToRect(spot[0], spot[1], rect) < 5)) continue;
+      if (near([...PEOPLE, ...out], spot, CROWD_SPACING) || near([child], spot, 10)) continue;
+      if (near([PARENT, ROBOT_HOME], spot, 16) || near(ways, spot, ROUTE_CLEAR)) continue;
+      out.push(spot.map((v) => Math.round(v * 10) / 10));
+    }
+    return out;
+  }
+
   // The routes for a child at (cx, cy): the drone sweeps lane by lane until the child's lane
   // reaches them; the robot takes the shortest way that keeps clear of everyone.
   function routes([cx, cy]) {
@@ -212,7 +242,10 @@ window.BackTogetherPlan = (() => {
     }
     const path = robotPath([cx, cy]);
     const stop = path[path.length - 1];
+    // The parent walks there afterwards, round the robot standing beside the child.
+    const walk = robotPath([cx, cy], { start: PARENT, stops: PARENT_BESIDE, extra: [[stop[0], stop[1], ROBOT_RADIUS + 2]] });
     return {
+      parent: walk ? rounded(walk) : rounded(path),
       drone: `M${ROBOT_HOME[0]} ${ROBOT_HOME[1]} V${LANES[0]}${sweep.slice(sweep.indexOf(" H"))} V${cy}`,
       coverage: sweep,
       robot: rounded(path),
@@ -261,8 +294,15 @@ window.BackTogetherPlan = (() => {
       }
     }
 
+    // The parent's walk is never drawn on the map; it is laid out here for the views that use it.
+    const parentRoute = document.createElementNS(SVG_NS, "path");
+    parentRoute.setAttribute("fill", "none");
+    parentRoute.setAttribute("stroke", "none");
+    svg.append(parentRoute);
+
     const lengths = new Map();
     let hover = DEFAULT_CHILD; // where the drone holds, above the child
+    let crowd = [];
 
     // Put the child somewhere and lay every route out for that spot.
     function setChild(spot) {
@@ -272,6 +312,7 @@ window.BackTogetherPlan = (() => {
       droneRoute.setAttribute("d", r.drone);
       coverage.setAttribute("d", r.coverage);
       robotRoute.setAttribute("d", r.robot);
+      parentRoute.setAttribute("d", r.parent);
       callLink.setAttribute("d", r.call);
       found.setAttribute("transform", `translate(${cx} ${cy})`);
       child.setAttribute("x", cx - 8);
@@ -287,9 +328,14 @@ window.BackTogetherPlan = (() => {
       for (const label of [foundLabel, foundCoord]) {
         label.setAttribute("text-anchor", above ? "middle" : "end");
       }
-      for (const path of [droneRoute, coverage, robotRoute, photoLink, callLink]) {
+      for (const path of [droneRoute, coverage, robotRoute, photoLink, callLink, parentRoute]) {
         lengths.set(path, path.getTotalLength());
       }
+      const ways = [robotRoute, parentRoute].flatMap((path) => {
+        const steps = Math.ceil(lengths.get(path) / 4);
+        return Array.from({ length: steps + 1 }, (_, i) => pointAlong(path, i / steps));
+      });
+      crowd = crowdFor(spot, ways);
     }
 
     // Draw a path from its start, as a plotter would: share 0 hides it, 1 shows all of it.
@@ -350,7 +396,7 @@ window.BackTogetherPlan = (() => {
 
     // A route as points, for views that draw it themselves.
     function points(name, count = 160) {
-      const path = { drone: droneRoute, coverage, robot: robotRoute }[name];
+      const path = { drone: droneRoute, coverage, robot: robotRoute, parent: parentRoute }[name];
       return Array.from({ length: count + 1 }, (_, i) => pointAlong(path, i / count));
     }
 
@@ -373,13 +419,14 @@ window.BackTogetherPlan = (() => {
     }
 
     setChild(DEFAULT_CHILD);
-    return { render, setChild, state, points };
+    return { render, setChild, state, points, crowd: () => crowd };
   }
 
-  // The 3D hall (hall3d.js and three.js), fetched once for every view that wants it; null without
-  // WebGL2 or when it cannot load (opened from a file, offline), and the 2D plan stays.
-  let hall3d = null;
-  function load3D() {
+  // The 3D views (hall3d.js, firstperson.js and three.js), each fetched once for every view that
+  // wants it; null without WebGL2 or when it cannot load (opened from a file, offline), and the 2D
+  // plan stays.
+  const modules = {};
+  function load3D(name = "hall3d") {
     const webgl = () => {
       try {
         return Boolean(document.createElement("canvas").getContext("webgl2"));
@@ -387,9 +434,9 @@ window.BackTogetherPlan = (() => {
         return false;
       }
     };
-    hall3d ??= webgl() ? import("./hall3d.js").catch(() => null) : Promise.resolve(null);
-    return hall3d;
+    modules[name] ??= webgl() ? import(`./${name}.js`).catch(() => null) : Promise.resolve(null);
+    return modules[name];
   }
 
-  return { STEPS, create, stepAt, randomChild, load3D };
+  return { STEPS, HALL, TABLES, BLOCKS, PEOPLE, PARENT, create, stepAt, randomChild, load3D };
 })();
