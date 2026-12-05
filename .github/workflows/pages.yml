@@ -1,7 +1,8 @@
 name: Pages
 
-# Publishes web/ (the "find my child" site) to GitHub Pages. The site is static and has no build
-# step: its only dependency, three.js, is vendored in web/vendor/.
+# Publishes the project showcase (site/) at the root of GitHub Pages and the parents' app (web/)
+# under /app/. Both are static with no build step: the app's only dependency, three.js, is
+# vendored in web/vendor/.
 #
 # One-time setup in the repository: Settings -> Pages -> "Build and deployment" -> Source:
 # "GitHub Actions". Without it the deploy step fails with "Pages site not found".
@@ -11,6 +12,7 @@ on:
     branches: [main]
     paths:
       - "web/**"
+      - "site/**"
       - "scripts/check_web.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch: # deploy the branch you pick, by hand, from the Actions tab
@@ -54,8 +56,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Put the showcase at the root and the app under /app/
+        run: |
+          mkdir _site
+          cp -r site/. _site/
+          cp -r web _site/app
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: web
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
