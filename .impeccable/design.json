@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T13:00:00Z",
+  "title": "Design System: BackTogether showcase",
+  "extensions": {
+    "colorMeta": {
+      "survey-red": {
+        "role": "primary",
+        "displayName": "Survey Red",
+        "canonical": "#c42b25"
+      },
+      "water-ink": {
+        "role": "secondary",
+        "displayName": "Water Ink",
+        "canonical": "#2b6892"
+      },
+      "map-paper": {
+        "role": "neutral",
+        "displayName": "Map Paper",
+        "canonical": "#f8f8f4"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1b1b18"
+      },
+      "contour": {
+        "role": "tertiary",
+        "displayName": "Contour",
+        "canonical": "#b8865a"
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night (night theme ground)",
+        "canonical": "#12152b"
+      },
+      "dawn": {
+        "role": "neutral",
+        "displayName": "Dawn (night theme text)",
+        "canonical": "#f5f4ef"
+      },
+      "corona-gold": {
+        "role": "primary",
+        "displayName": "Corona Gold (night theme accent)",
+        "canonical": "#f2b33d"
+      },
+      "tech-lavender": {
+        "role": "secondary",
+        "displayName": "Tech Lavender (night theme machines)",
+        "canonical": "#9aa3d8"
+      }
+    },
+    "shadows": {
+      "floating-inset": "0 30px 60px -30px rgba(27, 27, 24, 0.5)"
+    },
+    "motion": {
+      "ease-out": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "mission-duration": "17s",
+      "rule": "Linework draws on like a plotter; nothing else moves. Reduced motion shows the finished state."
+    },
+    "breakpoints": {
+      "single-column": "900px",
+      "narrow": "640px",
+      "wide-notes": "1100px"
+    },
+    "components": [
+      {
+        "name": "Button primary",
+        "html": "<a class=\"btn btn-ink\" href=\"#\">Watch the demo</a>",
+        "css": ".btn{display:inline-flex;align-items:center;min-height:2.75rem;padding:.55rem 1.1rem;border:1.5px solid #1b1b18;border-radius:2px;background:#f8f8f4;color:#1b1b18;font:650 .98rem Archivo,Arial,sans-serif;text-decoration:none}.btn-ink{background:#1b1b18;color:#f8f8f4}.btn-ink:hover{background:#c42b25;border-color:#c42b25}"
+      },
+      {
+        "name": "Inset",
+        "html": "<figure class=\"inset\"><figcaption class=\"inset-head\"><span><b>Detail B</b> · Demo</span><span class=\"inset-note\">Open on YouTube</span></figcaption><div style=\"height:120px\"></div></figure>",
+        "css": ".inset{margin:0;background:#f8f8f4;border:1.5px solid #1b1b18}.inset-head{display:flex;justify-content:space-between;padding:.55rem .9rem;border-bottom:1px solid #1b1b18;font:.85rem Archivo,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.inset-head b{color:#c42b25}.inset-note{font-style:italic;text-transform:none;color:#4d4b44}"
+      }
+    ],
+    "narrative": {
+      "northStar": "One map sheet of the search.",
+      "overview": "The showcase is a single Swiss national-map sheet: relief and contours in the first viewport, the sports hall drawn large as Detail A where the mission plays on one clock, and every section a part of the sheet.",
+      "keyCharacteristics": [
+        "Map paper, ink, contour brown, lake blue, forest green; one survey red for the search (day)",
+        "Night sheet in the brand palette: night blue, lavender machines, gold family",
+        "Sora headings, Archivo body and labels",
+        "Framed insets instead of cards",
+        "Hairline rules divide content",
+        "Motion is linework drawing on"
+      ],
+      "rules": [
+        "The One Red Rule: red (gold at night) marks only the search, the find and the current state."
+      ],
+      "dos": [
+        "Author map material as real geometry",
+        "Label synthetic data"
+      ],
+      "donts": [
+        "Cards",
+        "Eyebrows above headings",
+        "Gradients or glows",
+        "A second accent colour within a theme",
+        "Recolouring the eclipse mark"
+      ]
+    },
+    "themes": {
+      "default": "day",
+      "switch": "button.theme-toggle, aria-pressed, stored in localStorage bt-theme",
+      "night": "tokens overridden on :root[data-theme=night]; night relief loads on first use"
+    }
+  }
+}

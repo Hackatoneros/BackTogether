@@ -25,6 +25,7 @@ for (let n = 1; n <= SLIDE_COUNT; n++) {
   const button = document.createElement("button");
   button.type = "button";
   button.setAttribute("aria-label", `Go to slide ${n}`);
+  button.dataset.n = String(n).padStart(2, "0");
   button.innerHTML = `<img src="${slidePath(n)}" alt="" loading="lazy" width="160" height="90" />`;
   button.addEventListener("click", () => show(n));
   thumbs.append(button);
