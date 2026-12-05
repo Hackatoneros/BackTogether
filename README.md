@@ -9,6 +9,14 @@
 | [Pitch deck](https://hackatoneros.github.io/BackTogether/backtogether-pitch.pdf) | Slides of our final presentation (PDF) |
 | [Parents' web app](https://hackatoneros.github.io/BackTogether/app/) | The page a parent uses to start a search (demo mode, sends nothing) |
 
+Leukerbad Robotics Hackathon 2026, track *Resilient & Safe City*. Built in three days and shown
+live with the real robots: a **HoverAir X1** drone and a **Bobac3** wheeled ROS robot with a
+screen, a head camera and two lidars.
+
+> This repository is a snapshot of the code we demoed, published for the jury. The robot
+> vendor's code and manuals are not included, and every address, topic and password is a
+> placeholder (see [Placeholders](#placeholders)): it documents the system, it does not run as is.
+
 <br>
 
 <p align="center">
@@ -18,14 +26,6 @@
 *The demo, at 3× speed: the parent sends a photo, the drone finds Jorge, the robot drives to him,
 greets him by name and opens the video call with his parent. Until the parents join the call, the
 robot keeps talking with Jorge and answers him: it is a live voice conversation, not a recording.*
-
-Leukerbad Robotics Hackathon 2026, track *Resilient & Safe City*. Built in three days and shown
-live with the real robots: a **HoverAir X1** drone and a **Bobac3** wheeled ROS robot with a
-screen, a head camera and two lidars.
-
-> This repository is a snapshot of the code we demoed, published for the jury. The robot
-> vendor's code and manuals are not included, and every address, topic and password is a
-> placeholder (see [Placeholders](#placeholders)): it documents the system, it does not run as is.
 
 ## What it does
 1. **A parent opens the web page** on their phone and sends the child's name and a few photos.
