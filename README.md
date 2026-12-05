@@ -2,6 +2,13 @@
 
 **A drone finds the lost child. A robot stays with them until their family arrives.**
 
+### 🌐 [See the project page → hackatoneros.github.io/BackTogether](https://hackatoneros.github.io/BackTogether/)
+
+[Demo video](https://youtu.be/EdFg0o63MuE) ·
+[Pitch deck (PDF)](https://hackatoneros.github.io/BackTogether/backtogether-pitch.pdf) ·
+[Parents' web app](https://hackatoneros.github.io/BackTogether/app/) ·
+[Team](https://hackatoneros.github.io/BackTogether/#team)
+
 ![The live demo: the parent's page, the drone's search, the robot reaching the child and the video call](docs/demo.gif)
 
 *The demo, at 3× speed: the parent sends a photo, the drone finds Jorge, the robot drives to him,
@@ -46,7 +53,8 @@ robot ◄── ngrok ◄──────────────────�
 ## What is in the repo
 | Folder | What |
 |---|---|
-| [web/](web/) | the parents' page (BackTogether, a phone-first PWA on GitHub Pages): name + photos, sent to an [ntfy](https://ntfy.sh) topic |
+| [site/](site/) | the [project page](https://hackatoneros.github.io/BackTogether/): demo video, pitch deck, photos and team |
+| [web/](web/) | the parents' page (BackTogether, a phone-first PWA on GitHub Pages, under [/app/](https://hackatoneros.github.io/BackTogether/app/)): name + photos, sent to an [ntfy](https://ntfy.sh) topic |
 | [scripts/web_inbox.py](scripts/web_inbox.py) | the receiver for the page's requests, on the robot and on the drone laptop: saves each child's photos in `<name>/` (standard library, Python 3.8+) |
 | [drone/hoverctl/](drone/hoverctl/), [drone/proto/](drone/proto/) | our own link to the HoverAir X1, **reverse-engineered from its app**: BLE commands and telemetry, Wi-Fi RPC, UDP sticks, RTP/H.264 video ([drone/README.md](drone/README.md)) |
 | [drone/sdk/](drone/sdk/) | a Python SDK on top of it: telemetry and video, pose estimate, navigation with safety rules (geofence, altitude, battery, link loss), missions, recording, simulator, HTTP API ([API.md](drone/sdk/API.md)) |
@@ -87,8 +95,8 @@ You need the drone, the Bobac3 robot, a laptop to fly the drone (we used a Mac) 
 ```bash
 cd web && python3 -m http.server 8080     # locally, on http://localhost:8080
 ```
-Pushing to `main` deploys it to GitHub Pages ([.github/workflows/pages.yml](.github/workflows/pages.yml)),
-once Settings → Pages → Source is set to **GitHub Actions**. With `apiUrl: ""` in
+Pushing to `main` deploys it to GitHub Pages under `/app/`, with the project page from `site/` at
+the root ([.github/workflows/pages.yml](.github/workflows/pages.yml)), once Settings → Pages → Source is set to **GitHub Actions**. With `apiUrl: ""` in
 `web/config.js` the page runs in demo mode and sends nothing. Details: [web/README.md](web/README.md).
 
 ### 2. The robot (ROS Noetic, Python 3.8)
