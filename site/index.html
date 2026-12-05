@@ -118,6 +118,7 @@
             <rect x="692" y="822" width="6" height="9" />
             <rect x="726" y="828" width="7" height="7" />
           </g>
+          <circle class="hall-ring" cx="753" cy="816" r="34" pathLength="100" />
           <rect class="hall" x="738" y="806" width="30" height="20" />
           <text class="hall-label" x="774" y="822">A</text>
           <text class="place" x="664" y="720" transform="rotate(-62 664 720)">LEUKERBAD</text>
@@ -127,6 +128,14 @@
             <text x="1392" y="566">2835</text>
           </g>
         </svg>
+
+        <!-- The way in: a label on the map, led to hall A, where the simulation dives in. Placed by
+             experience.js in the free ground between the panels, and hidden when there is none. -->
+        <svg class="callout-leader" aria-hidden="true"><path /></svg>
+        <button class="callout" type="button" data-experience hidden>
+          <span class="callout-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 3.2v9.6l8-4.8z" /></svg></span>
+          <span class="callout-text"><b>Live the search</b><small>You are the parent</small></span>
+        </button>
 
         <div class="field-grid">
           <div class="cartouche">
@@ -138,8 +147,11 @@
               with real robots.
             </p>
             <div class="actions">
-              <a class="btn btn-ink" href="#demo">Watch the demo</a>
-              <a class="btn" href="#pitch">Pitch deck</a>
+              <button class="btn btn-ink" type="button" data-experience>
+                <svg viewBox="0 0 16 16" aria-hidden="true" class="i-play-solid"><path d="M4 2.5v11l9-5.5z" /></svg>
+                Live the search
+              </button>
+              <a class="btn" href="#demo">Watch the demo</a>
             </div>
             <p class="imprint-line">Leukerbad Robotics Hackathon 2026 · Resilient &amp; Safe City</p>
           </div>
@@ -163,16 +175,8 @@
                 <path d="M90 20V220M140 20V220M190 20V220M240 20V220M290 20V220M40 70H340M40 120H340M40 170H340" />
               </g>
               <path class="coverage" clip-path="url(#hall-clip)" d="" />
-              <g class="tables">
-                <rect x="86" y="44" width="78" height="14" />
-                <rect x="206" y="44" width="78" height="14" />
-              </g>
-              <g class="barrier">
-                <rect x="40" y="143" width="66" height="14" />
-                <rect x="106" y="143" width="64" height="14" />
-                <rect x="170" y="143" width="64" height="14" />
-                <rect x="234" y="143" width="64" height="14" />
-              </g>
+              <g class="tables"></g>
+              <g class="barrier"></g>
               <path class="walls" d="M40 182 V20 H340 V220 H40 V206" />
               <g class="people"></g>
               <path class="link-photo" d="M18 200 C30 200 50 198 66 196" />
@@ -490,6 +494,95 @@
       </section>
     </main>
 
+    <!-- The search, lived from the parent's side: their phone on one side of a crack, the hall seen
+         from above on the other. The crack closes when the call opens. A simulation: nothing is sent. -->
+    <dialog class="experience" aria-labelledby="xp-title">
+      <div class="xp-stage" data-scene="intro">
+        <section class="xp-half xp-you" aria-label="You">
+          <p class="xp-tag"><b>You</b> · at the hall entrance</p>
+          <div class="phone">
+            <div class="phone-screen">
+              <header class="app-top">
+                <svg class="app-mark" viewBox="0 0 200 200" aria-hidden="true">
+                  <circle cx="100" cy="100" r="62" fill="none" stroke="#f2b33d" stroke-width="12" />
+                  <circle cx="100" cy="100" r="52" fill="#1b1f3b" />
+                  <circle cx="144" cy="56" r="26" fill="#f2b33d" opacity=".3" />
+                  <circle cx="144" cy="56" r="15" fill="#f2b33d" />
+                  <circle cx="144" cy="56" r="6" fill="#fff" />
+                </svg>
+                <span>BackTogether</span>
+                <small>Leukerbad Open Air</small>
+              </header>
+
+              <form class="app-view app-form" data-view="form" novalidate>
+                <h3>Start a search</h3>
+                <p class="app-muted">Two things: their name, and a photo where we can see their face.</p>
+                <label class="app-field">
+                  <span>Child's name</span>
+                  <input name="child" type="text" autocomplete="off" enterkeyhint="done" placeholder="Mia" maxlength="24" />
+                </label>
+                <span class="app-label">Photos of your child</span>
+                <button class="app-photo" type="button" aria-pressed="false">
+                  <span class="app-photo-empty">
+                    <strong>Tap to add a photo</strong>
+                    <small>a face the drone can recognise</small>
+                  </span>
+                  <span class="app-photo-full">
+                    <svg viewBox="0 0 60 72" aria-hidden="true"><rect width="60" height="72" fill="#2a3060" /><circle cx="30" cy="27" r="11" fill="#c9cbe0" /><path d="M8 72c2-14 11-22 22-22s20 8 22 22z" fill="#c9cbe0" /></svg>
+                    <small>1 photo · sample for this simulation</small>
+                  </span>
+                </button>
+                <p class="app-error" role="alert" hidden>Add a photo so the drone can recognise them.</p>
+                <button class="app-primary" type="submit">Start the search</button>
+                <p class="app-fine">Simulation. Nothing is sent.</p>
+              </form>
+
+              <div class="app-view" data-view="sent" hidden>
+                <h3>We're on it. The drone is lifting off.</h3>
+                <p class="app-muted">Stay where you are. You will soon get a notification with the video call.</p>
+              </div>
+
+              <div class="app-notice" role="alert" hidden>
+                <p class="app-notice-from">BackTogether · now</p>
+                <p class="app-notice-text"><b class="xp-name">Mia</b> is with our robot.</p>
+                <button class="app-primary app-join" type="button">Join the video call</button>
+              </div>
+
+              <div class="app-view app-call" data-view="call" hidden>
+                <div class="call-feed">
+                  <svg viewBox="0 0 160 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="80" cy="128" r="19" fill="#c9cbe0" /><path d="M42 200c3-28 18-44 38-44s35 16 38 44z" fill="#c9cbe0" /></svg>
+                  <span class="call-tag">Robot camera · Hall A</span>
+                  <span class="call-self" aria-hidden="true"><svg viewBox="0 0 60 72"><rect width="60" height="72" fill="#3a4172" /><circle cx="30" cy="27" r="11" fill="#9aa3d8" /><path d="M8 72c2-14 11-22 22-22s20 8 22 22z" fill="#9aa3d8" /></svg></span>
+                </div>
+                <p class="call-line">You are talking with <b class="xp-name">Mia</b>. The robot stays with them until you get there.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="xp-half xp-hall" aria-label="The hall, from above">
+          <p class="xp-tag"><b>Hall A</b> · from above</p>
+          <div class="xp-plan"></div>
+          <p class="xp-caption" aria-live="polite"></p>
+        </section>
+
+        <div class="xp-card xp-intro">
+          <h2 id="xp-title">You turn round, and your child is not there.</h2>
+          <p>Leukerbad Open Air, 15:40. The sports hall is full. You have the BackTogether page on your phone. Live the search from your side, while the robots work on theirs.</p>
+          <button class="btn btn-ink xp-begin" type="button">Open the app</button>
+        </div>
+
+        <div class="xp-card xp-end" hidden>
+          <h2>Back together.</h2>
+          <p>Found fast from the air, cared for on the ground. This was a simulation of what we showed live, with real robots, in Leukerbad.</p>
+          <button class="btn btn-ink xp-back" type="button">Back to the page</button>
+        </div>
+
+        <p class="xp-sim">Simulation</p>
+        <button class="btn xp-close" type="button" aria-label="Close the simulation">Close</button>
+      </div>
+    </dialog>
+
     <footer class="sheet-foot">
       <svg class="north" viewBox="0 0 24 40" aria-hidden="true"><path d="M12 2 20 30 12 24 4 30Z" /><text x="12" y="39">N</text></svg>
       <p>
@@ -500,7 +593,9 @@
     </footer>
 
     <script src="theme.js"></script>
+    <script src="plan.js"></script>
     <script src="mission.js"></script>
+    <script src="experience.js"></script>
     <script src="video.js"></script>
     <script src="deck.js"></script>
   </body>

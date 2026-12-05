@@ -182,6 +182,51 @@ it inverts when night is on). Under 640px the wordmark and the switch show only 
 Detail A plus the legend: a play/pause button, a range input and six legend buttons drive one
 time value; the current step inverts to ink. With reduced motion the finished mission shows.
 
+### Live the search (signature)
+The way in is a map label: a dark label with a red play disc ("Live the search · You are the
+parent"), led by a 1.5px ink line to a red ring that keeps drawing itself round hall A. JS places
+it in the free ground between the hero's panels and hides it where there is none (and under
+900px); the title block's button, with a play icon, opens the same thing. Either one opens the
+mission from the parent's side, in a full-screen
+`<dialog>` (`experience.js`, sharing the plan's drawing with Detail A through `plan.js`):
+1. The hero's map dives into hall A by animating the terrain's `viewBox` (vectors stay sharp).
+2. An opening card, then the stage splits along one zigzag crack: the parent's phone on one
+   side, the hall from above on the other (stacked under 900px, where the app fills the lower
+   half with no bezel). The halves stand apart while the family is apart.
+3. The parent fills the app (name, a sample photo; nothing is sent), the plan plays the sweep,
+   match and drive, and the phone only shows what a parent really sees: "on it", then the
+   notification. Joining the call closes the crack, edge into edge.
+4. "Back together." holds for a moment, then the map pulls out while the whole scene shrinks
+   into hall A, and the hero's panels fade back: you land on the page you left. Without the
+   dive (hall off screen) the scene shrinks away to the centre; with reduced motion a "Back to
+   the page" button closes it.
+The lost child stands somewhere new each run (`randomChild()` in `plan.js`, across the blocks,
+clear of the crowd); the drone's lanes, the robot's route, the call line and the coordinates
+are laid out for that spot. Detail A keeps its fixed child.
+The robot's route is planned, not drawn: a shortest path on a 4-unit grid that keeps the robot's
+body clear of every person, table, block and wall, with its corners rounded. A child it cannot
+reach is never picked.
+The hall half is a small 3D model (`hall3d.js`, three.js r170 vendored in `vendor/three/`, MIT,
+loaded with `import()` when someone points at a play button). The model is a paper-white floor, low walls,
+the tables and blocks as extrusions, people as grey posts, under an orthographic camera tilted
+into a slight isometric view that drifts a few degrees. The robot is modelled on the Bobac3 as
+the team fitted it: a white base with a black lid and a red band, a box and a post, a landscape
+screen with a webcam, and the cardboard pad, centred in front of the box, that the drone (a
+caged HoverAir X1) lands on. The drone's camera sees a 6.4 m square (a faint pyramid down to
+the floor), a little wider than the 6 m between lanes, so the passes leave no strip unseen.
+Detail A on the page uses the same 3D hall (fetched as it nears the screen, drawn only while
+on screen, recoloured with the theme); its hidden SVG keeps the box's shape and is the fallback. Both are
+drawn about twice life size. When the robot reaches the child, the camera comes down and swings
+behind the child to show the robot's screen, which lights up for the call. It reads from the same `plan.state(t)`
+as the SVG, so the routes and timing match Detail A. Colours come from the CSS tokens, so the
+night theme follows. The coverage is a flat accent ribbon, the robot's route an ink ribbon, the
+drone's lanes a line in the air, and the "MATCH" label is HTML projected onto the child. Without
+WebGL2, or if the module cannot load in 1.5s, the 2D plan stays. With reduced motion the camera
+holds still.
+The phone reproduces the parents' app (`web/`) as it is, night and gold with its own radii
+(12px fields, pill buttons, a 2.6rem device); those values belong to the app, not to the sheet.
+With reduced motion there is no dive and every step jumps to its end state.
+
 ## Do's and Don'ts
 
 - Do author map material (relief, contours, symbols) as real geometry; label synthetic data.
