@@ -850,6 +850,28 @@ p {
   max-width: max(22rem, calc((100svh - var(--head-h) - 17rem) * 16 / 9));
 }
 
+/* After the real run, the way into the simulation: one printed line under the video. */
+.try-it {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  max-width: max(22rem, calc((100svh - var(--head-h) - 16rem) * 16 / 9));
+  margin: 1.25rem auto 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.try-it p {
+  max-width: 52ch;
+  color: var(--ink-soft);
+}
+
+.try-it b {
+  color: var(--ink);
+}
+
 .video .frame {
   position: relative;
   aspect-ratio: 16 / 9;
