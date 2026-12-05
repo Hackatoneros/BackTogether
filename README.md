@@ -153,7 +153,15 @@ Windows has the same commands as `.cmd` files. The smaller pieces:
 ## Real demo
 
 <p align="center">
-  <img src="docs/demo.gif" alt="The live demo: the parent's page, the drone's search, the robot reaching the child and the video call">
+  <a href="https://youtu.be/EdFg0o63MuE">
+    <img src="docs/demo.gif" alt="The live demo: the parent's page, the drone's search, the robot reaching the child and the video call">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/EdFg0o63MuE">
+    <img src="https://img.shields.io/badge/Watch_the_full_demo-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch the full demo on YouTube">
+  </a>
 </p>
 
 *The demo, at 3× speed: the parent sends a photo, the drone finds Jorge, the robot drives to him,
