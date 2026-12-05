@@ -482,6 +482,42 @@ h1 span {
   color: var(--muted);
 }
 
+/* Acknowledgements */
+.thanks {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--navy);
+}
+
+.thanks p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.thanks p:last-child {
+  margin-bottom: 0;
+}
+
+.thanks strong {
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .thanks {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .thanks-logo img {
+    max-width: 220px;
+  }
+}
+
 /* Footer */
 .footer {
   margin-top: 5rem;
